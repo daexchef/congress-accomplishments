@@ -1,0 +1,83 @@
+name: Refresh Congress data
+
+on:
+  schedule:
+    - cron: "0 6 * * *"     # daily current Congresses at 06:00 UTC
+    - cron: "30 7 * * 0"    # weekly career rebuild Sunday 07:30 UTC
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Refresh mode"
+        required: true
+        default: current
+        type: choice
+        options:
+          - current
+          - career
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-congress-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Cache GPO Bill Status ZIPs
+        uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: billstatus-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            billstatus-${{ runner.os }}-
+
+      - name: Decide refresh mode
+        id: mode
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_MODE: ${{ inputs.mode }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "mode=$INPUT_MODE" >> "$GITHUB_OUTPUT"
+          elif [ "$SCHEDULE" = "30 7 * * 0" ]; then
+            echo "mode=career" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=current" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rebuild dataset
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          if [ "${{ steps.mode.outputs.mode }}" = "career" ]; then
+            python scripts/build_dataset.py --career --force-congresses 118 119
+          else
+            python scripts/build_dataset.py --congresses 118 119 --force
+          fi
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/processed/
+          if git diff --staged --quiet; then
+            echo "No data changes"
+          else
+            git commit -m "chore: refresh congress data $(date -u +%Y-%m-%d)"
+            git push
+          fi

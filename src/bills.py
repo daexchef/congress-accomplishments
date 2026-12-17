@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import time
 import zipfile
 from collections.abc import Iterable
 from pathlib import Path
@@ -10,6 +11,7 @@ from typing import Any
 
 from lxml import etree
 
+from .classify import is_commemorative, origin_chamber
 from .config import (
     BILLSTATUS_ZIP,
     CACHE_DIR,
@@ -41,10 +43,11 @@ def download_congress(congress: int, *, force: bool = False) -> list[Path]:
     for bill_type in LAWMAKING_TYPES:
         dest = zip_path(congress, bill_type)
         url = zip_url(congress, bill_type)
-        print(f"Downloading {congress} {bill_type.upper()} …")
+        print(f"Downloading {congress} {bill_type.upper()} from {url} …")
+        t0 = time.time()
         download_file(url, dest, force=force)
         size_mb = dest.stat().st_size / 1e6
-        print(f"  cached {dest.name} ({size_mb:.1f} MB)")
+        print(f"  cached {dest.name} ({size_mb:.1f} MB) in {time.time() - t0:.1f}s")
         paths.append(dest)
     return paths
 
@@ -169,6 +172,75 @@ def _notes_and_actions(bill_el: etree._Element) -> str:
     return "\n".join(chunks)
 
 
+_PASSED_HOUSE_TEXT = re.compile(
+    r"passed(?:/agreed to)? in house|received in the senate", re.IGNORECASE
+)
+_PASSED_SENATE_TEXT = re.compile(
+    r"passed(?:/agreed to)? in senate|received in the house", re.IGNORECASE
+)
+_REPORTED_TEXT = re.compile(
+    r"reported to (?:the )?(?:house|senate)|reported by|committee report filed",
+    re.IGNORECASE,
+)
+_REPORTED_CODES = frozenset({"5000", "14000", "H12300", "H12400"})
+_PASSED_HOUSE_CODES = frozenset({"8000", "H38310"})
+_PASSED_SENATE_CODES = frozenset({"17000"})
+_ENACTED_ACTION_TEXT = re.compile(
+    r"presented to the president|became public law|became private law",
+    re.IGNORECASE,
+)
+
+
+def _action_items(bill_el: etree._Element) -> list[etree._Element]:
+    actions = _find(bill_el, "actions")
+    if actions is None:
+        return []
+    inner = _find(actions, "actions")
+    block = inner if inner is not None else actions
+    items = _findall(block, "item")
+    if items:
+        return items
+    return [el for el in actions.iter() if _local(el.tag) == "item"]
+
+
+def _progress_from_xml(
+    bill_el: etree._Element, bill_type: str, became: bool
+) -> dict[str, Any]:
+    origin = _child_text(bill_el, "originChamber") or origin_chamber(bill_type)
+    passed_house = became
+    passed_senate = became
+    reported = False
+
+    for item in _action_items(bill_el):
+        text = _child_text(item, "text")
+        code = _child_text(item, "actionCode")
+        if _PASSED_HOUSE_TEXT.search(text) or code in _PASSED_HOUSE_CODES or _ENACTED_ACTION_TEXT.search(text):
+            passed_house = True
+        if _PASSED_SENATE_TEXT.search(text) or code in _PASSED_SENATE_CODES or _ENACTED_ACTION_TEXT.search(text):
+            passed_senate = True
+        if _REPORTED_TEXT.search(text) or code in _REPORTED_CODES:
+            reported = True
+
+    committees = _find(bill_el, "committees")
+    if committees is not None:
+        for el in committees.iter():
+            if _local(el.tag) == "name":
+                name = (el.text or "").strip().lower()
+                if name in {"reported by", "reported", "reported (amended)"}:
+                    reported = True
+    reports = _find(bill_el, "committeeReports")
+    if reports is not None and any(True for _ in reports):
+        reported = True
+
+    return {
+        "origin_chamber": origin,
+        "reported": reported,
+        "passed_house": passed_house,
+        "passed_senate": passed_senate,
+        "passed_origin_chamber": passed_house if origin == "House" else passed_senate,
+    }
+
+
 def parse_bill_xml(raw: bytes) -> dict[str, Any] | None:
     try:
         root = etree.fromstring(raw)
@@ -217,6 +289,7 @@ def parse_bill_xml(raw: bytes) -> dict[str, Any] | None:
     policy = _find(bill_el, "policyArea")
     policy_name = _child_text(policy, "name") if policy is not None else ""
 
+    progress = _progress_from_xml(bill_el, ntype, became)
     return {
         "bill_id": bill_id(congress, ntype, number),
         "congress": int(congress),
@@ -232,6 +305,8 @@ def parse_bill_xml(raw: bytes) -> dict[str, Any] | None:
         "law_citation": law_cite,
         "related": _related(bill_el),
         "notes_blob": _notes_and_actions(bill_el),
+        "commemorative": is_commemorative(title, policy_name),
+        **progress,
     }
 
 
@@ -246,10 +321,17 @@ def parse_zip(path: Path) -> list[dict[str, Any]]:
     return rows
 
 
-def load_bills(congresses: Iterable[int], *, force: bool = False) -> list[dict[str, Any]]:
+def load_bills(
+    congresses: Iterable[int],
+    *,
+    force: bool = False,
+    force_congresses: Iterable[int] | None = None,
+) -> list[dict[str, Any]]:
+    force_set = {int(c) for c in (force_congresses or [])}
     bills: list[dict[str, Any]] = []
     for congress in congresses:
-        download_congress(int(congress), force=force)
+        refresh = force or int(congress) in force_set
+        download_congress(int(congress), force=refresh)
         for bill_type in LAWMAKING_TYPES:
             path = zip_path(int(congress), bill_type)
             print(f"Parsing {path.name} …")

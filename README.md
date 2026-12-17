@@ -1,9 +1,13 @@
 # Congress Scorecard
 
+[![Refresh Congress data](https://github.com/daexchef/congress-accomplishments/actions/workflows/refresh-data.yml/badge.svg)](https://github.com/daexchef/congress-accomplishments/actions/workflows/refresh-data.yml)
+
 Interactive look at every current member of the U.S. Congress: how many
 **bills and joint resolutions** they primarily sponsored, and how many of those
 measures **became law** — including cases where Congressional Research Service
 (CRS) linked the text to another enacted vehicle.
+
+Live site: [congress-accomplishments.onrender.com](https://congress-accomplishments.onrender.com/)
 
 Primary view is the completed **118th Congress (2023–2025)**. Switch to the
 **119th Congress so far** or to **career totals** for the Congresses you have
@@ -49,10 +53,11 @@ data if needed, and starts the app.
 | Control | What it does |
 | --- | --- |
 | **Time window** | 118th Congress, 119th so far, or career (downloaded years) |
-| **Count related / incorporated vehicles** | On (default): credit a bill if it became law *or* CRS linked it to an enacted vehicle. Off: only bills that themselves became public/private law |
+| **Count related / incorporated vehicles** | Scatter and rankings follow this toggle. Headline cards always show **standalone laws** and **including incorporation** side by side. Off: only bills that themselves became public/private law |
 | **Voting members only** | Hides delegates and the Resident Commissioner (DC, PR, GU, VI, AS, MP) |
+| **Exclude commemorative / naming bills** | Optional. Drops post-office namings and recognition-day titles from the counts |
 | **Chamber / party / state / seniority** | Filter the table, plot, stats, and rankings |
-| **Search** | Name or bioguide ID. Narrow a search to a few people to see their individual bills |
+| **Search / member detail** | Name or bioguide ID. Pick a member to see each sponsored bill, status, and a Congress.gov link |
 | **Download** | CSV of the current filtered view, or the full multi-period dataset |
 
 The scatter plot is introduced (x) vs enacted (y). Color is party; size is
@@ -61,11 +66,25 @@ enactment rate (with a minimum-bill floor you can change).
 
 ### 4. Refresh or expand the data
 
-Re-run whenever you want newer 119th numbers. ZIPs are cached under
-`data/cache/` and skipped unless you pass `--force`.
+A GitHub Action (`.github/workflows/refresh-data.yml`) keeps the live site
+current:
+
+- **Daily 06:00 UTC** — re-download the 118th and 119th GPO ZIPs, merge them
+  into `data/processed/`, and push. Render auto-deploys from `main`.
+- **Sunday 07:30 UTC** — career rebuild (108th–119th), force-refreshing only
+  118 and 119 so historical ZIPs can stay cached.
+- **Run workflow** on the Actions tab for a manual refresh (`current` or
+  `career`).
+
+Daily runs **merge** by default: older Congresses already in `bills.csv` are
+kept, so a 118+119 refresh does not wipe career totals. Pass `--no-merge` only
+when you want a clean replacement.
+
+Local rebuilds still work. ZIPs are cached under `data/cache/` and skipped
+unless you pass `--force` or `--force-congresses`.
 
 ```powershell
-# Default: 118th + 119th only (~50 MB)
+# Default: 118th + 119th, merged with any other Congresses already on disk (~50 MB)
 python scripts/build_dataset.py
 
 # 108th–119th so career totals cover 2003–present (GPO bulk start; ~500–700 MB)
@@ -73,10 +92,11 @@ python scripts/build_dataset.py --career
 
 # Specific Congresses, re-download
 python scripts/build_dataset.py --congresses 119 --force
-python scripts/build_dataset.py --congresses 108 109 110 111 112 113 114 115 116 117 118 119
+python scripts/build_dataset.py --career --force-congresses 118 119
 ```
 
-Then reload the Streamlit page. No API key is needed for this path.
+Then reload the Streamlit page. The snapshot date under the title comes from
+`data/processed/build_meta.json`. No API key is needed for this path.
 
 Optional: set `CONGRESS_GOV_API_KEY` (free at
 [api.congress.gov/sign-up](https://api.congress.gov/sign-up/)) if you want the
@@ -142,13 +162,15 @@ transparent CRS-based fallback. Audit it in `data/processed/bills.csv`
 
 ```
 app.py                      Streamlit UI
-scripts/build_dataset.py    Download + parse + aggregate
+scripts/build_dataset.py    Download + parse + aggregate (merge-aware)
+.github/workflows/          Daily/weekly data refresh → commit to main
 src/members.py              Current roster
 src/bills.py                GPO ZIP download and XML parse
+src/classify.py             Commemorative heuristics and progress flags
 src/metrics.py              Per-member, per-period metrics
 src/congress_api.py         Optional Congress.gov API helper
 data/cache/                 Downloaded ZIPs and roster (gitignored)
-data/processed/             members.csv, bills.csv, member_metrics.csv
+data/processed/             members.csv, bills.csv, member_metrics.csv, build_meta.json
 ```
 
 Not an official U.S. government publication.

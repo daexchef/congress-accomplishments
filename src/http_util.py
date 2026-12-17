@@ -40,7 +40,10 @@ def download_file(url: str, dest: Path, *, force: bool = False) -> Path:
             if tmp.exists():
                 tmp.unlink(missing_ok=True)
             wait = RETRY_BACKOFF**attempt
-            print(f"  retry {attempt}/{MAX_RETRIES} after {exc} (sleep {wait:.1f}s)")
+            print(
+                f"  retry {attempt}/{MAX_RETRIES} {url} after {exc} "
+                f"(sleep {wait:.1f}s)"
+            )
             time.sleep(wait)
     raise RuntimeError(f"Failed to download {url}") from last_err
 

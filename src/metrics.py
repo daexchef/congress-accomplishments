@@ -11,6 +11,25 @@ from .config import CONGRESS_RANGES, PERIODS
 from .members import _years_served, _parse_date
 
 
+METRIC_DROP_COLS = frozenset(
+    {
+        "bills_introduced",
+        "laws_enacted",
+        "laws_via_related",
+        "laws_enacted_including",
+        "enactment_rate",
+        "standalone_rate",
+        "bills_reported",
+        "bills_passed_chamber",
+        "bills_commemorative",
+        "period",
+        "period_label",
+        "congresses_included",
+        "seniority_years",
+    }
+)
+
+
 def bills_frame(bills: list[dict[str, Any]]) -> pd.DataFrame:
     rows = []
     for b in bills:
@@ -32,6 +51,12 @@ def bills_frame(bills: list[dict[str, Any]]) -> pd.DataFrame:
                 "related_enacted_ids": b.get("related_enacted_ids") or "",
                 "incorporation_basis": b.get("incorporation_basis") or "",
                 "enacted_including": bool(b.get("enacted_including")),
+                "commemorative": bool(b.get("commemorative")),
+                "origin_chamber": b.get("origin_chamber") or "",
+                "reported": bool(b.get("reported")),
+                "passed_origin_chamber": bool(b.get("passed_origin_chamber")),
+                "passed_house": bool(b.get("passed_house")),
+                "passed_senate": bool(b.get("passed_senate")),
             }
         )
     return pd.DataFrame(rows)
@@ -63,25 +88,27 @@ def member_metrics(
     spec = PERIODS[period_key]
 
     scoped = bills[bills["congress"].isin(congresses)].copy() if congresses else bills.iloc[0:0]
+    agg_kw: dict[str, tuple[str, str]] = {
+        "bills_introduced": ("bill_id", "size"),
+        "laws_enacted": ("became_law", "sum"),
+        "laws_via_related": ("incorporated", "sum"),
+        "laws_enacted_including": ("enacted_including", "sum"),
+    }
+    if "reported" in scoped.columns:
+        agg_kw["bills_reported"] = ("reported", "sum")
+    if "passed_origin_chamber" in scoped.columns:
+        agg_kw["bills_passed_chamber"] = ("passed_origin_chamber", "sum")
+    if "commemorative" in scoped.columns:
+        agg_kw["bills_commemorative"] = ("commemorative", "sum")
     grouped = (
         scoped.groupby("sponsor_bioguide", dropna=True)
-        .agg(
-            bills_introduced=("bill_id", "size"),
-            laws_enacted=("became_law", "sum"),
-            laws_via_related=("incorporated", "sum"),
-            laws_enacted_including=("enacted_including", "sum"),
-        )
+        .agg(**agg_kw)
         .reset_index()
         .rename(columns={"sponsor_bioguide": "bioguide_id"})
     )
 
     out = members.merge(grouped, on="bioguide_id", how="left")
-    for col in (
-        "bills_introduced",
-        "laws_enacted",
-        "laws_via_related",
-        "laws_enacted_including",
-    ):
+    for col in agg_kw:
         out[col] = out[col].fillna(0).astype(int)
 
     first_starts = out["first_term_start"].map(_parse_date)
@@ -133,6 +160,35 @@ def summary_stats(df: pd.DataFrame, enacted_col: str = "laws_enacted_including")
         "overall_success_rate": (100.0 * total_enacted / total_intro) if total_intro else 0.0,
         "congress_range": voting["congresses_included"].iloc[0] if n else "",
     }
+
+
+def attach_progress_counts(
+    members: pd.DataFrame, bills: pd.DataFrame, period_key: str
+) -> pd.DataFrame:
+    """Merge reported / passed / commemorative counts onto a member metrics slice."""
+    available = sorted(bills["congress"].dropna().unique().tolist()) if not bills.empty else []
+    congresses = _period_congresses(period_key, available)
+    scoped = bills[bills["congress"].isin(congresses)].copy() if congresses else bills.iloc[0:0]
+    spec: dict[str, tuple[str, str]] = {}
+    if "reported" in scoped.columns:
+        spec["bills_reported"] = ("reported", "sum")
+    if "passed_origin_chamber" in scoped.columns:
+        spec["bills_passed_chamber"] = ("passed_origin_chamber", "sum")
+    if "commemorative" in scoped.columns:
+        spec["bills_commemorative"] = ("commemorative", "sum")
+    if scoped.empty or not spec:
+        return members
+    grouped = (
+        scoped.groupby("sponsor_bioguide", dropna=True)
+        .agg(**spec)
+        .reset_index()
+        .rename(columns={"sponsor_bioguide": "bioguide_id"})
+    )
+    out = members.drop(columns=[c for c in spec if c in members.columns], errors="ignore")
+    out = out.merge(grouped, on="bioguide_id", how="left")
+    for col in spec:
+        out[col] = out[col].fillna(0).astype(int)
+    return out
 
 
 def congress_coverage_note(bills: pd.DataFrame) -> str:

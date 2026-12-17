@@ -3,14 +3,19 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from src.classify import bill_status_label, congress_gov_url, enrich_bills_frame
 from src.config import PERIODS, PROCESSED_DIR
-from src.metrics import summary_stats
+from src.metrics import (
+    METRIC_DROP_COLS,
+    attach_progress_counts,
+    member_metrics,
+    summary_stats,
+)
 
 PARTY_COLORS = {
     "Democratic": "#1f4e79",
@@ -41,6 +46,7 @@ def _inject_css() -> None:
         .hero-kicker { letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.78rem;
                         color: #8b3a2a; font-weight: 600; margin-bottom: 0.2rem; }
         .hero-sub { color: #4a453c; max-width: 52rem; line-height: 1.5; margin-bottom: 0.6rem; }
+        .freshness { color: #6b6458; font-size: 0.92rem; margin-bottom: 0.9rem; }
         .metric-card { background: #fffdf7; border: 1px solid #d8cfc0; padding: 0.85rem 1rem;
                        border-radius: 2px; }
         .metric-card .label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
@@ -65,8 +71,27 @@ def load_processed() -> tuple[pd.DataFrame, pd.DataFrame, dict]:
         return pd.DataFrame(), pd.DataFrame(), {}
     metrics = pd.read_csv(metrics_path)
     bills = pd.read_csv(bills_path) if bills_path.exists() else pd.DataFrame()
+    if not bills.empty:
+        bills = enrich_bills_frame(bills)
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
     return metrics, bills, meta
+
+
+@st.cache_data(show_spinner=False)
+def metrics_for_view(
+    metrics: pd.DataFrame,
+    bills: pd.DataFrame,
+    period_key: str,
+    exclude_commemorative: bool,
+) -> pd.DataFrame:
+    period_df = metrics[metrics["period"] == period_key].copy()
+    if bills.empty:
+        return period_df
+    if exclude_commemorative:
+        billed = bills[~bills["commemorative"].fillna(False)].copy()
+        member_cols = [c for c in period_df.columns if c not in METRIC_DROP_COLS]
+        return member_metrics(period_df[member_cols], billed, period_key=period_key)
+    return attach_progress_counts(period_df, bills, period_key)
 
 
 def _enacted_col(include_related: bool) -> str:
@@ -196,7 +221,26 @@ def ranking_table(df: pd.DataFrame, enacted_col: str, kind: str, min_intro: int)
             "Rate": rate.map(lambda v: "" if pd.isna(v) else f"{v:.1%}").values,
         }
     )
+    if "bills_passed_chamber" in work.columns:
+        show.insert(6, "Passed chamber", work["bills_passed_chamber"].values)
+    if "bills_reported" in work.columns:
+        show.insert(6, "Reported", work["bills_reported"].values)
     return show
+
+
+def _freshness_caption(meta: dict) -> str:
+    built_day = str(meta.get("built_at", "unknown"))[:10]
+    bill_count = int(meta.get("bill_count") or 0)
+    line = f"Data built {built_day} UTC · {bill_count:,} bills"
+    congresses = meta.get("congresses") or []
+    if congresses:
+        line += " · Congresses " + ", ".join(str(c) for c in congresses)
+    delta = (meta.get("delta") or {}).get("119") or {}
+    if meta.get("previous_built_at") and delta:
+        intro = int(delta.get("bills_introduced_total") or 0)
+        laws = int(delta.get("laws_enacted_total") or 0)
+        line += f" · 119th since last build: {intro:+d} introduced, {laws:+d} enacted (incl. related)"
+    return line
 
 
 def main() -> None:
@@ -212,6 +256,8 @@ def main() -> None:
         "enacted vehicle.</div>",
         unsafe_allow_html=True,
     )
+    if meta:
+        st.markdown(f'<div class="freshness">{_freshness_caption(meta)}</div>', unsafe_allow_html=True)
 
     if metrics.empty:
         st.error(
@@ -235,13 +281,23 @@ def main() -> None:
             help=(
                 "On: a sponsored bill counts as enacted if it became law itself, or if CRS "
                 "tagged it as identical / companion / text-similar / contained in a public law "
-                "that was enacted. Off: only bills that themselves became public or private law."
+                "that was enacted. Off: only bills that themselves became public or private law. "
+                "Headline cards always show both counts."
             ),
         )
         voting_only = st.toggle("Voting members only", value=True)
+        exclude_commemorative = st.toggle(
+            "Exclude commemorative / naming bills",
+            value=False,
+            help=(
+                "Drops post-office namings, recognition days, and other commemorative titles "
+                "from introduction and enactment counts. Heuristic on bill title "
+                "(and CRS policy area when it is Commemorations)."
+            ),
+        )
         st.divider()
         st.header("Filters")
-        period_df = metrics[metrics["period"] == period_key]
+        period_df = metrics_for_view(metrics, bills, period_key, exclude_commemorative)
         chambers = st.multiselect("Chamber", ["House", "Senate"])
         parties = st.multiselect("Party", sorted(period_df["party"].dropna().unique()))
         states = st.multiselect("State / territory", sorted(period_df["state"].dropna().unique()))
@@ -256,9 +312,9 @@ def main() -> None:
         st.caption(
             "Built "
             + str(meta.get("built_at", "unknown"))[:19].replace("T", " ")
-            + " UTC · Congresses "
-            + ", ".join(str(c) for c in meta.get("congresses", []))
-            + f" · {filled} of 535 voting seats filled"
+            + " UTC · "
+            + f"{int(meta.get('bill_count') or 0):,} bills · "
+            + f"{filled} of 535 voting seats filled"
         )
 
     enacted_col = _enacted_col(include_related)
@@ -271,15 +327,33 @@ def main() -> None:
         query=query,
         voting_only=voting_only,
     )
-    stats = summary_stats(filtered, enacted_col=enacted_col)
+    stats_incl = summary_stats(filtered, enacted_col="laws_enacted_including")
+    stats_stand = summary_stats(filtered, enacted_col="laws_enacted")
+    stats_active = stats_incl if include_related else stats_stand
 
     c1, c2, c3, c4, c5 = st.columns(5)
     cards = [
-        (c1, "Members", f"{stats['members']:,}", "in this filtered view"),
-        (c2, "Avg introduced", f"{stats['avg_introduced']:.1f}", f"median {stats['median_introduced']:.0f}"),
-        (c3, "Avg enacted", f"{stats['avg_enacted']:.2f}", f"max {stats['max_enacted']}"),
-        (c4, "Zero enacted", f"{stats['pct_zero_enacted']:.0f}%", f"{stats['members_with_zero_enacted']} members"),
-        (c5, "Success rate", f"{stats['overall_success_rate']:.2f}%", "enacted ÷ introduced"),
+        (c1, "Members", f"{stats_incl['members']:,}", "in this filtered view"),
+        (c2, "Avg introduced", f"{stats_incl['avg_introduced']:.1f}", f"median {stats_incl['median_introduced']:.0f}"),
+        (
+            c3,
+            "Standalone laws",
+            f"{stats_stand['avg_enacted']:.2f}",
+            f"max {stats_stand['max_enacted']} · {stats_stand['overall_success_rate']:.2f}% success",
+        ),
+        (
+            c4,
+            "Incl. related",
+            f"{stats_incl['avg_enacted']:.2f}",
+            f"max {stats_incl['max_enacted']} · {stats_incl['overall_success_rate']:.2f}% success",
+        ),
+        (
+            c5,
+            "Zero enacted",
+            f"{stats_active['pct_zero_enacted']:.0f}%",
+            f"{stats_active['members_with_zero_enacted']} members · "
+            + ("incl. related" if include_related else "standalone"),
+        ),
     ]
     for col, label, value, hint in cards:
         with col:
@@ -295,10 +369,11 @@ def main() -> None:
             "Members who left after 2024 are out of the roster; 119th freshmen are omitted here."
         )
 
-    st.plotly_chart(scatter(filtered, enacted_col), use_container_width=True)
+    st.plotly_chart(scatter(filtered, enacted_col), width="stretch")
     st.caption(
         "Point color is party. Point size is seniority. A small jitter is added so members "
-        "stacked at the same integer counts remain visible."
+        "stacked at the same integer counts remain visible. Scatter and rankings follow the "
+        "incorporation toggle; the cards above always show both standalone and related counts."
     )
 
     st.subheader("Rankings")
@@ -310,11 +385,11 @@ def main() -> None:
         ]
     )
     with t1:
-        st.dataframe(ranking_table(filtered, enacted_col, "enacted", min_intro), hide_index=True, use_container_width=True)
+        st.dataframe(ranking_table(filtered, enacted_col, "enacted", min_intro), hide_index=True, width="stretch")
     with t2:
-        st.dataframe(ranking_table(filtered, enacted_col, "introduced", min_intro), hide_index=True, use_container_width=True)
+        st.dataframe(ranking_table(filtered, enacted_col, "introduced", min_intro), hide_index=True, width="stretch")
     with t3:
-        st.dataframe(ranking_table(filtered, enacted_col, "rate", min_intro), hide_index=True, use_container_width=True)
+        st.dataframe(ranking_table(filtered, enacted_col, "rate", min_intro), hide_index=True, width="stretch")
 
     st.subheader("All members")
     table = filtered.copy()
@@ -328,6 +403,8 @@ def main() -> None:
             "Seat": table["seat"],
             "Seniority (yrs)": table["seniority_years"],
             "Introduced": table["bills_introduced"],
+            "Reported": table["bills_reported"] if "bills_reported" in table.columns else 0,
+            "Passed chamber": table["bills_passed_chamber"] if "bills_passed_chamber" in table.columns else 0,
             "Enacted (standalone)": table["laws_enacted"],
             "Enacted via related": table["laws_via_related"],
             "Enacted (incl. related)": table["laws_enacted_including"],
@@ -336,10 +413,12 @@ def main() -> None:
             "Bioguide": table["bioguide_id"],
         }
     )
+    if "bills_commemorative" in table.columns and not exclude_commemorative:
+        display.insert(7, "Commemorative", table["bills_commemorative"].values)
     st.dataframe(
         display.sort_values(["Enacted (incl. related)", "Introduced"], ascending=False),
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
         column_config={
             "Rate": st.column_config.NumberColumn(format="%.1%"),
             "Seniority (yrs)": st.column_config.NumberColumn(format="%.1f"),
@@ -363,30 +442,60 @@ def main() -> None:
             key="full-dl",
         )
 
-    if query.strip() and not filtered.empty and len(filtered) <= 8 and not bills.empty:
-        st.subheader("Sponsored measures")
-        ids = set(filtered["bioguide_id"])
-        scoped = bills[bills["sponsor_bioguide"].isin(ids)].copy()
+    if not filtered.empty and not bills.empty:
+        st.subheader("Member detail")
+        names = filtered.sort_values(["full_name", "bioguide_id"]).reset_index(drop=True)
+        labels = (names["full_name"] + " · " + names["seat"] + " · " + names["bioguide_id"]).tolist()
+        picked = st.selectbox(
+            "Sponsored measures for",
+            options=list(range(len(labels))),
+            format_func=lambda i: labels[i],
+            key=f"member-detail-{period_key}",
+        )
+        row = names.iloc[int(picked)]
+        scoped = bills[bills["sponsor_bioguide"] == row["bioguide_id"]].copy()
         period_congresses = PERIODS[period_key]["congresses"]
         if period_congresses:
             scoped = scoped[scoped["congress"].isin(period_congresses)]
-        scoped = scoped.sort_values(["enacted_including", "became_law", "congress"], ascending=False)
+        if exclude_commemorative and "commemorative" in scoped.columns:
+            scoped = scoped[~scoped["commemorative"].fillna(False)]
+        scoped = scoped.sort_values(
+            ["enacted_including", "became_law", "passed_origin_chamber", "congress", "number"],
+            ascending=[False, False, False, False, True],
+        )
+        show_bills = pd.DataFrame(
+            {
+                "Bill": scoped["bill_id"],
+                "Title": scoped["title"],
+                "Status": scoped.apply(bill_status_label, axis=1),
+                "Law": scoped["law_citation"],
+                "Incorporated": scoped["incorporated"].map({True: "Yes", False: ""}),
+                "Basis": scoped["incorporation_basis"],
+                "Commemorative": scoped["commemorative"].map({True: "Yes", False: ""})
+                if "commemorative" in scoped.columns
+                else "",
+                "Latest action": scoped["latest_action"],
+                "Congress.gov": scoped["bill_id"].map(congress_gov_url),
+            }
+        )
+        st.caption(
+            f"{row['full_name']} · {int(row['bills_introduced'])} introduced · "
+            f"{int(row['laws_enacted'])} standalone laws · "
+            f"{int(row['laws_enacted_including'])} incl. related"
+            + (
+                f" · {int(row['bills_passed_chamber'])} passed chamber"
+                if "bills_passed_chamber" in row.index
+                else ""
+            )
+        )
         st.dataframe(
-            scoped[
-                [
-                    "bill_id",
-                    "title",
-                    "sponsor_name",
-                    "became_law",
-                    "law_citation",
-                    "incorporated",
-                    "incorporation_basis",
-                    "related_enacted_ids",
-                    "latest_action",
-                ]
-            ],
+            show_bills,
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
+            column_config={
+                "Congress.gov": st.column_config.LinkColumn("Congress.gov", display_text="Open"),
+                "Title": st.column_config.TextColumn(width="large"),
+            },
         )
 
     with st.expander("How the numbers are calculated", expanded=False):
@@ -404,13 +513,21 @@ simple resolutions cannot become law and are excluded. Cosponsorships do not cou
 **Standalone enactment.** The measure has a public- or private-law citation in
 GPO Bill Status XML (`<laws>`), or an action of type `BecameLaw`.
 
-**Enactment including incorporation (default).** The measure itself became law,
-**or** CRS/Congress tagged a same-Congress relationship of type **identical
-bill**, **companion measure**, **text similarities**, **contained in public
+**Enactment including incorporation (default for scatter/rankings).** The measure
+itself became law, **or** CRS/Congress tagged a same-Congress relationship of type
+**identical bill**, **companion measure**, **text similarities**, **contained in public
 law**, or **public law contains the text** pointing at a measure that became
 law. CRS defines “text similarities” as substantially similar text *and* cases
 where language of one measure is found intact in another, often larger, measure.
 Notes/actions are also scanned for phrases such as “incorporated into”.
+
+**Committee and chamber progress.** *Reported* and *passed chamber* use the GPO
+action history when present, falling back to the latest-action line on older
+snapshots (so enacted bills without a remaining “reported” action may be under-counted
+until the next full XML rebuild).
+
+**Commemorative / naming filter.** Optional. Title heuristics catch post-office
+namings, “designate the facility…”, and National X Day/Week/Month bills.
 
 This is **not** the Center for Effective Lawmaking 5-gram Jaccard method (LES 2.0).
 CEL’s bill-level incorporation file is not published. Our related-bill rule is a
@@ -419,13 +536,12 @@ some near-duplicates more generously than a text-overlap model.
 
 **What these numbers miss.** Committee work, amendments to other members’ bills,
 oversight, nominations, and appropriations bargaining are invisible here. Most
-bills never become law. Commemorative and post-office-naming bills can inflate
-introduction counts. Leadership and committee chairs often fold ideas into must-pass
+bills never become law. Leadership and committee chairs often fold ideas into must-pass
 vehicles, so a low standalone count is not the same as inactivity.
 
 **119th Congress** is incomplete. **Career** totals cover only the Congresses
-present in `data/processed/` (see the sidebar). Refresh with
-`python scripts/build_dataset.py --career`.
+present in `data/processed/` (see the snapshot date above). A GitHub Action
+refreshes 118th + 119th daily and rebuilds career totals weekly.
             """
         )
 

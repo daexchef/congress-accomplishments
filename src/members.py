@@ -53,10 +53,10 @@ def fetch_members(*, force: bool = False) -> list[dict[str, Any]]:
     return json.loads(MEMBERS_CACHE.read_text(encoding="utf-8"))
 
 
-def members_frame(raw: list[dict[str, Any]] | None = None) -> pd.DataFrame:
+def members_frame(raw: list[dict[str, Any]] | None = None, *, force: bool = False) -> pd.DataFrame:
     """One row per currently serving legislator, keyed by bioguide ID."""
     if raw is None:
-        raw = fetch_members()
+        raw = fetch_members(force=force)
 
     today = date.today()
     rows: list[dict[str, Any]] = []
