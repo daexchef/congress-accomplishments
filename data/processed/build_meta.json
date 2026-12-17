@@ -1,5 +1,6 @@
 {
-  "built_at": "2026-08-18T21:48:43.122622+00:00",
+  "built_at": "2026-12-17T12:12:52.935153+00:00",
+  "previous_built_at": "2026-08-18T21:48:43.122622+00:00",
   "congresses": [
     113,
     114,
@@ -9,73 +10,91 @@
     118,
     119
   ],
-  "member_count": 537,
-  "voting_member_count": 531,
-  "bill_count": 92751,
-  "bills_became_law": 2658,
-  "bills_incorporated_only": 597,
+  "refreshed_congresses": [
+    118,
+    119
+  ],
+  "member_count": 539,
+  "voting_member_count": 533,
+  "bill_count": 94738,
+  "bills_became_law": 2818,
+  "bills_incorporated_only": 629,
+  "bills_commemorative": 1207,
   "related_type_counts": {
-    "Related bill": 93238,
-    "Identical bill": 29207,
-    "Text similarities": 1945,
-    "Procedurally-related": 452,
-    "Companion bill": 398,
-    "Related document": 176,
-    "Contained in public law": 111,
-    "Public law contains the text": 106,
-    "Procedurally related": 24,
-    "Identical Bill (Became Law)": 4
+    "Related bill": 16547,
+    "Identical bill": 7768,
+    "Cross-Congress related bill": 3082,
+    "Contained in public law": 232,
+    "Public law contains the text": 226,
+    "Text similarities": 59,
+    "Companion bill (secondary)": 19,
+    "Companion bill (primary)": 16,
+    "PrimaryCompanionBillBecameLaw": 12,
+    "SecondaryCompanionBillBecameLaw": 12
   },
   "period_summaries": {
     "118": {
-      "members": 451,
-      "bills_introduced_total": 13566,
-      "laws_enacted_total": 311,
-      "avg_introduced": 30.07982261640798,
+      "members": 452,
+      "bills_introduced_total": 13641,
+      "laws_enacted_total": 312,
+      "avg_introduced": 30.17920353982301,
       "median_introduced": 23.0,
       "max_introduced": 606,
-      "avg_enacted": 0.6895787139689579,
+      "avg_enacted": 0.6902654867256637,
       "median_enacted": 0.0,
       "max_enacted": 16,
-      "pct_zero_enacted": 57.87139689578714,
+      "pct_zero_enacted": 57.743362831858406,
       "members_with_zero_enacted": 261,
-      "overall_success_rate": 2.2924959457467198,
+      "overall_success_rate": 2.287222344402903,
       "congress_range": "118"
     },
     "119": {
-      "members": 531,
-      "bills_introduced_total": 15512,
-      "laws_enacted_total": 217,
-      "avg_introduced": 29.21280602636535,
-      "median_introduced": 23.0,
-      "max_introduced": 149,
-      "avg_enacted": 0.4086629001883239,
+      "members": 533,
+      "bills_introduced_total": 17425,
+      "laws_enacted_total": 403,
+      "avg_introduced": 32.69230769230769,
+      "median_introduced": 26.0,
+      "max_introduced": 158,
+      "avg_enacted": 0.7560975609756098,
       "median_enacted": 0.0,
-      "max_enacted": 9,
-      "pct_zero_enacted": 71.75141242937853,
-      "members_with_zero_enacted": 381,
-      "overall_success_rate": 1.3989169675090252,
+      "max_enacted": 11,
+      "pct_zero_enacted": 58.53658536585366,
+      "members_with_zero_enacted": 312,
+      "overall_success_rate": 2.312769010043042,
       "congress_range": "119"
     },
     "career": {
-      "members": 531,
-      "bills_introduced_total": 70222,
-      "laws_enacted_total": 2400,
-      "avg_introduced": 132.24482109227873,
-      "median_introduced": 86.0,
-      "max_introduced": 891,
-      "avg_enacted": 4.519774011299435,
+      "members": 533,
+      "bills_introduced_total": 63339,
+      "laws_enacted_total": 1966,
+      "avg_introduced": 118.83489681050656,
+      "median_introduced": 83.0,
+      "max_introduced": 854,
+      "avg_enacted": 3.6885553470919326,
       "median_enacted": 2.0,
-      "max_enacted": 73,
-      "pct_zero_enacted": 26.17702448210923,
-      "members_with_zero_enacted": 139,
-      "overall_success_rate": 3.4177323345959953,
-      "congress_range": "108,109,110,111,112,113,114,115,116,117,118,119"
+      "max_enacted": 71,
+      "pct_zero_enacted": 23.264540337711068,
+      "members_with_zero_enacted": 124,
+      "overall_success_rate": 3.103932806012094,
+      "congress_range": "113,114,115,116,117,118,119"
+    }
+  },
+  "delta": {
+    "118": {
+      "bills_introduced_total": 75,
+      "laws_enacted_total": 1
+    },
+    "119": {
+      "bills_introduced_total": 1913,
+      "laws_enacted_total": 186
+    },
+    "career": {
+      "bills_introduced_total": -6883,
+      "laws_enacted_total": -434
     }
   },
   "sources": {
     "members": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
     "bills": "https://www.govinfo.gov/bulkdata/BILLSTATUS"
-  },
-  "bills_commemorative": 1183
+  }
 }
