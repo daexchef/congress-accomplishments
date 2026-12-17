@@ -218,7 +218,9 @@ def ranking_table(df: pd.DataFrame, enacted_col: str, kind: str, min_intro: int)
             "Seat": work["seat"].values,
             "Introduced": work["bills_introduced"].values,
             "Enacted": work[enacted_col].values,
-            "Rate": rate.map(lambda v: "" if pd.isna(v) else f"{v:.1%}").values,
+            # Keep Rate numeric so Streamlit sorts it numerically, not by string
+            # prefix ("58.8%" vs "6.0%" would otherwise compare as text).
+            "Rate": rate,
         }
     )
     if "bills_passed_chamber" in work.columns:
@@ -385,11 +387,14 @@ def main() -> None:
         ]
     )
     with t1:
-        st.dataframe(ranking_table(filtered, enacted_col, "enacted", min_intro), hide_index=True, width="stretch")
+        st.dataframe(ranking_table(filtered, enacted_col, "enacted", min_intro), hide_index=True, width="stretch",
+                     column_config={"Rate": st.column_config.NumberColumn(format="%.1%")})
     with t2:
-        st.dataframe(ranking_table(filtered, enacted_col, "introduced", min_intro), hide_index=True, width="stretch")
+        st.dataframe(ranking_table(filtered, enacted_col, "introduced", min_intro), hide_index=True, width="stretch",
+                     column_config={"Rate": st.column_config.NumberColumn(format="%.1%")})
     with t3:
-        st.dataframe(ranking_table(filtered, enacted_col, "rate", min_intro), hide_index=True, width="stretch")
+        st.dataframe(ranking_table(filtered, enacted_col, "rate", min_intro), hide_index=True, width="stretch",
+                     column_config={"Rate": st.column_config.NumberColumn(format="%.1%")})
 
     st.subheader("All members")
     table = filtered.copy()
