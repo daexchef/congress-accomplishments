@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-18T11:51:07.420156+00:00",
-  "previous_built_at": "2026-12-17T12:12:52.935153+00:00",
+  "built_at": "2026-12-19T11:18:37.069726+00:00",
+  "previous_built_at": "2026-12-18T11:51:07.420156+00:00",
   "congresses": [
     113,
     114,
@@ -16,21 +16,21 @@
   ],
   "member_count": 539,
   "voting_member_count": 533,
-  "bill_count": 94853,
-  "bills_became_law": 2816,
-  "bills_incorporated_only": 630,
+  "bill_count": 94937,
+  "bills_became_law": 2818,
+  "bills_incorporated_only": 629,
   "bills_commemorative": 1208,
   "related_type_counts": {
-    "Related bill": 16627,
-    "Identical bill": 7782,
-    "Cross-Congress related bill": 3247,
-    "Contained in public law": 232,
-    "Public law contains the text": 226,
+    "Related bill": 16713,
+    "Identical bill": 7786,
+    "Cross-Congress related bill": 3255,
+    "Contained in public law": 235,
+    "Public law contains the text": 229,
     "Text similarities": 59,
+    "Companion bill (primary)": 22,
     "Companion bill (secondary)": 19,
-    "Companion bill (primary)": 16,
-    "PrimaryCompanionBillBecameLaw": 12,
-    "SecondaryCompanionBillBecameLaw": 12
+    "PrimaryCompanionBillBecameLaw": 6,
+    "SecondaryCompanionBillBecameLaw": 6
   },
   "period_summaries": {
     "118": {
@@ -50,32 +50,32 @@
     },
     "119": {
       "members": 533,
-      "bills_introduced_total": 17540,
-      "laws_enacted_total": 402,
-      "avg_introduced": 32.908067542213885,
-      "median_introduced": 26.0,
-      "max_introduced": 158,
-      "avg_enacted": 0.7542213883677298,
+      "bills_introduced_total": 17624,
+      "laws_enacted_total": 403,
+      "avg_introduced": 33.0656660412758,
+      "median_introduced": 27.0,
+      "max_introduced": 159,
+      "avg_enacted": 0.7560975609756098,
       "median_enacted": 0.0,
       "max_enacted": 11,
-      "pct_zero_enacted": 58.53658536585366,
-      "members_with_zero_enacted": 312,
-      "overall_success_rate": 2.291904218928164,
+      "pct_zero_enacted": 58.348968105065666,
+      "members_with_zero_enacted": 311,
+      "overall_success_rate": 2.286654561960962,
       "congress_range": "119"
     },
     "career": {
       "members": 533,
-      "bills_introduced_total": 63454,
-      "laws_enacted_total": 1965,
-      "avg_introduced": 119.05065666041276,
+      "bills_introduced_total": 63538,
+      "laws_enacted_total": 1966,
+      "avg_introduced": 119.20825515947467,
       "median_introduced": 83.0,
       "max_introduced": 854,
-      "avg_enacted": 3.6866791744840524,
+      "avg_enacted": 3.6885553470919326,
       "median_enacted": 2.0,
       "max_enacted": 71,
       "pct_zero_enacted": 23.264540337711068,
       "members_with_zero_enacted": 124,
-      "overall_success_rate": 3.0967314905285717,
+      "overall_success_rate": 3.094211338096887,
       "congress_range": "113,114,115,116,117,118,119"
     }
   },
@@ -85,12 +85,12 @@
       "laws_enacted_total": 0
     },
     "119": {
-      "bills_introduced_total": 115,
-      "laws_enacted_total": -1
+      "bills_introduced_total": 84,
+      "laws_enacted_total": 1
     },
     "career": {
-      "bills_introduced_total": 115,
-      "laws_enacted_total": -1
+      "bills_introduced_total": 84,
+      "laws_enacted_total": 1
     }
   },
   "sources": {
