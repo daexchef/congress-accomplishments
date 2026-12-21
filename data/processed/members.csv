@@ -3,7 +3,7 @@ B001323,Nicholas J. Begich III,House,Republican,AK,At-Large,AK-AL,Representative
 M001212,Barry Moore,House,Republican,AL,1,AL-1,Representative,True,2021-01-03,6.0,456800,False,False,False,False,False,False,False,False,False,True,True,True
 F000481,Shomari Figures,House,Democratic,AL,2,AL-2,Representative,True,2025-01-03,2.0,456971,False,False,False,False,False,False,False,False,False,False,False,True
 R000575,Mike Rogers,House,Republican,AL,3,AL-3,Representative,True,2003-01-07,24.0,400341,True,True,True,True,True,True,True,True,True,True,True,True
-A000055,Robert B. Aderholt,House,Republican,AL,4,AL-4,Representative,True,1997-01-07,29.9,400004,True,True,True,True,True,True,True,True,True,True,True,True
+A000055,Robert B. Aderholt,House,Republican,AL,4,AL-4,Representative,True,1997-01-07,30.0,400004,True,True,True,True,True,True,True,True,True,True,True,True
 S001220,Dale W. Strong,House,Republican,AL,5,AL-5,Representative,True,2023-01-03,4.0,456878,False,False,False,False,False,False,False,False,False,False,True,True
 P000609,Gary J. Palmer,House,Republican,AL,6,AL-6,Representative,True,2015-01-06,12.0,412608,False,False,False,False,False,False,True,True,True,True,True,True
 S001185,Terri A. Sewell,House,Democratic,AL,7,AL-7,Representative,True,2011-01-05,16.0,412396,False,False,False,False,True,True,True,True,True,True,True,True
@@ -46,7 +46,7 @@ R000620,Luz M. Rivas,House,Democratic,CA,29,CA-29,Representative,True,2025-01-03
 K000401,Kevin Kiley,House,Independent,CA,3,CA-3,Representative,True,2023-01-03,4.0,456881,False,False,False,False,False,False,False,False,False,False,True,True
 F000483,Laura Friedman,House,Democratic,CA,30,CA-30,Representative,True,2025-01-03,2.0,456979,False,False,False,False,False,False,False,False,False,False,False,True
 C001123,"Gilbert Ray Cisneros, Jr.",House,Democratic,CA,31,CA-31,Representative,True,2019-01-03,8.0,412757,False,False,False,False,False,False,False,False,True,False,False,True
-S000344,Brad Sherman,House,Democratic,CA,32,CA-32,Representative,True,1997-01-07,29.9,400371,True,True,True,True,True,True,True,True,True,True,True,True
+S000344,Brad Sherman,House,Democratic,CA,32,CA-32,Representative,True,1997-01-07,30.0,400371,True,True,True,True,True,True,True,True,True,True,True,True
 A000371,Pete Aguilar,House,Democratic,CA,33,CA-33,Representative,True,2015-01-06,12.0,412615,False,False,False,False,False,False,True,True,True,True,True,True
 G000585,Jimmy Gomez,House,Democratic,CA,34,CA-34,Representative,True,2017-07-11,9.4,412739,False,False,False,False,False,False,False,True,True,True,True,True
 T000474,Norma J. Torres,House,Democratic,CA,35,CA-35,Representative,True,2015-01-06,12.0,412617,False,False,False,False,False,False,True,True,True,True,True,True
@@ -73,7 +73,7 @@ B001287,Ami Bera,House,Democratic,CA,6,CA-6,Representative,True,2013-01-03,14.0,
 M001163,Doris O. Matsui,House,Democratic,CA,7,CA-7,Representative,True,2005-03-10,21.8,400663,False,True,True,True,True,True,True,True,True,True,True,True
 G000559,John Garamendi,House,Democratic,CA,8,CA-8,Representative,True,2009-11-03,17.1,412382,False,False,False,True,True,True,True,True,True,True,True,True
 H001090,Josh Harder,House,Democratic,CA,9,CA-9,Representative,True,2019-01-03,8.0,412754,False,False,False,False,False,False,False,False,True,True,True,True
-D000197,Diana DeGette,House,Democratic,CO,1,CO-1,Representative,True,1997-01-07,29.9,400101,True,True,True,True,True,True,True,True,True,True,True,True
+D000197,Diana DeGette,House,Democratic,CO,1,CO-1,Representative,True,1997-01-07,30.0,400101,True,True,True,True,True,True,True,True,True,True,True,True
 N000191,Joe Neguse,House,Democratic,CO,2,CO-2,Representative,True,2019-01-03,8.0,412761,False,False,False,False,False,False,False,False,True,True,True,True
 H001100,Jeff Hurd,House,Republican,CO,3,CO-3,Representative,True,2025-01-03,2.0,456982,False,False,False,False,False,False,False,False,False,False,False,True
 B000825,Lauren Boebert,House,Republican,CO,4,CO-4,Representative,True,2021-01-03,6.0,456805,False,False,False,False,False,False,False,False,False,True,True,True
@@ -152,7 +152,7 @@ R000617,Delia C. Ramirez,House,Democratic,IL,3,IL-3,Representative,True,2023-01-
 G000586,"Jesús G. ""Chuy"" García",House,Democratic,IL,4,IL-4,Representative,True,2019-01-03,8.0,412774,False,False,False,False,False,False,False,False,True,True,True,True
 Q000023,Mike Quigley,House,Democratic,IL,5,IL-5,Representative,True,2009-04-07,17.7,412331,False,False,False,True,True,True,True,True,True,True,True,True
 C001117,Sean Casten,House,Democratic,IL,6,IL-6,Representative,True,2019-01-03,8.0,412775,False,False,False,False,False,False,False,False,True,True,True,True
-D000096,Danny K. Davis,House,Democratic,IL,7,IL-7,Representative,True,1997-01-07,29.9,400093,True,True,True,True,True,True,True,True,True,True,True,True
+D000096,Danny K. Davis,House,Democratic,IL,7,IL-7,Representative,True,1997-01-07,30.0,400093,True,True,True,True,True,True,True,True,True,True,True,True
 K000391,Raja Krishnamoorthi,House,Democratic,IL,8,IL-8,Representative,True,2017-01-03,10.0,412701,False,False,False,False,False,False,False,True,True,True,True,True
 S001145,Janice D. Schakowsky,House,Democratic,IL,9,IL-9,Representative,True,1999-01-06,28.0,400360,True,True,True,True,True,True,True,True,True,True,True,True
 M001214,Frank J. Mrvan,House,Democratic,IN,1,IN-1,Representative,True,2021-01-03,6.0,456821,False,False,False,False,False,False,False,False,False,True,True,True
@@ -181,7 +181,7 @@ J000299,Mike Johnson,House,Republican,LA,4,LA-4,Representative,True,2017-01-03,1
 L000595,Julia Letlow,House,Republican,LA,5,LA-5,Representative,True,2021-04-14,5.7,456859,False,False,False,False,False,False,False,False,False,True,True,True
 F000110,Cleo Fields,House,Democratic,LA,6,LA-6,Representative,True,1993-01-05,34.0,404067,False,False,False,False,False,False,False,False,False,False,False,True
 N000015,Richard E. Neal,House,Democratic,MA,1,MA-1,Representative,True,1989-01-03,38.0,400291,True,True,True,True,True,True,True,True,True,True,True,True
-M000312,James P. McGovern,House,Democratic,MA,2,MA-2,Representative,True,1997-01-07,29.9,400263,True,True,True,True,True,True,True,True,True,True,True,True
+M000312,James P. McGovern,House,Democratic,MA,2,MA-2,Representative,True,1997-01-07,30.0,400263,True,True,True,True,True,True,True,True,True,True,True,True
 T000482,Lori Trahan,House,Democratic,MA,3,MA-3,Representative,True,2019-01-03,8.0,412781,False,False,False,False,False,False,False,False,True,True,True,True
 A000148,Jake Auchincloss,House,Democratic,MA,4,MA-4,Representative,True,2021-01-03,6.0,456825,False,False,False,False,False,False,False,False,False,True,True,True
 C001101,Katherine M. Clark,House,Democratic,MA,5,MA-5,Representative,True,2013-12-12,13.0,412600,False,False,False,False,False,True,True,True,True,True,True,True
@@ -371,7 +371,7 @@ J000304,Ronny Jackson,House,Republican,TX,13,TX-13,Representative,True,2021-01-0
 W000814,"Randy K. Weber, Sr.",House,Republican,TX,14,TX-14,Representative,True,2013-01-03,14.0,412574,False,False,False,False,False,True,True,True,True,True,True,True
 D000594,Monica De La Cruz,House,Republican,TX,15,TX-15,Representative,True,2023-01-03,4.0,456943,False,False,False,False,False,False,False,False,False,False,True,True
 E000299,Veronica Escobar,House,Democratic,TX,16,TX-16,Representative,True,2019-01-03,8.0,412825,False,False,False,False,False,False,False,False,True,True,True,True
-S000250,Pete Sessions,House,Republican,TX,17,TX-17,Representative,True,1997-01-07,29.9,400367,True,True,True,True,True,True,True,True,False,True,True,True
+S000250,Pete Sessions,House,Republican,TX,17,TX-17,Representative,True,1997-01-07,30.0,400367,True,True,True,True,True,True,True,True,False,True,True,True
 M001245,Christian D. Menefee,House,Democratic,TX,18,TX-18,Representative,True,2026-02-02,0.9,457039,False,False,False,False,False,False,False,False,False,False,False,True
 A000375,Jodey C. Arrington,House,Republican,TX,19,TX-19,Representative,True,2017-01-03,10.0,412726,False,False,False,False,False,False,False,True,True,True,True,True
 C001120,Dan Crenshaw,House,Republican,TX,2,TX-2,Representative,True,2019-01-03,8.0,412820,False,False,False,False,False,False,False,False,True,True,True,True
@@ -426,7 +426,7 @@ B001322,Michael Baumgartner,House,Republican,WA,5,WA-5,Representative,True,2025-
 R000621,Emily Randall,House,Democratic,WA,6,WA-6,Representative,True,2025-01-03,2.0,457030,False,False,False,False,False,False,False,False,False,False,False,True
 J000298,Pramila Jayapal,House,Democratic,WA,7,WA-7,Representative,True,2017-01-03,10.0,412730,False,False,False,False,False,False,False,True,True,True,True,True
 S001216,Kim Schrier,House,Democratic,WA,8,WA-8,Representative,True,2019-01-03,8.0,412835,False,False,False,False,False,False,False,False,True,True,True,True
-S000510,Adam Smith,House,Democratic,WA,9,WA-9,Representative,True,1997-01-07,29.9,400379,True,True,True,True,True,True,True,True,True,True,True,True
+S000510,Adam Smith,House,Democratic,WA,9,WA-9,Representative,True,1997-01-07,30.0,400379,True,True,True,True,True,True,True,True,True,True,True,True
 S001213,Bryan Steil,House,Republican,WI,1,WI-1,Representative,True,2019-01-03,8.0,412836,False,False,False,False,False,False,False,False,True,True,True,True
 P000607,Mark Pocan,House,Democratic,WI,2,WI-2,Representative,True,2013-01-03,14.0,412585,False,False,False,False,False,True,True,True,True,True,True,True
 V000135,Derrick Van Orden,House,Republican,WI,3,WI-3,Representative,True,2023-01-03,4.0,456950,False,False,False,False,False,False,False,False,False,False,True,True
@@ -444,7 +444,7 @@ B001319,Katie Boyd Britt,Senate,Republican,AL,,AL,Senator,True,2023-01-03,4.0,45
 T000278,Tommy Tuberville,Senate,Republican,AL,,AL,Senator,True,2021-01-03,6.0,456796,False,False,False,False,False,False,False,False,False,True,True,True
 B001236,John Boozman,Senate,Republican,AR,,AR,Senator,True,2001-11-29,25.1,400040,True,True,True,True,True,True,True,True,True,True,True,True
 C001095,Tom Cotton,Senate,Republican,AR,,AR,Senator,True,2013-01-03,14.0,412508,False,False,False,False,False,True,True,True,True,True,True,True
-K000377,Mark Kelly,Senate,Democratic,AZ,,AZ,Senator,True,2020-12-02,6.0,456794,False,False,False,False,False,False,False,False,True,True,True,True
+K000377,Mark Kelly,Senate,Democratic,AZ,,AZ,Senator,True,2020-12-02,6.1,456794,False,False,False,False,False,False,False,False,True,True,True,True
 G000574,Ruben Gallego,Senate,Democratic,AZ,,AZ,Senator,True,2015-01-06,12.0,412612,False,False,False,False,False,False,True,True,True,True,True,True
 S001150,Adam B. Schiff,Senate,Democratic,CA,,CA,Senator,True,2001-01-03,26.0,400361,True,True,True,True,True,True,True,True,True,True,True,True
 P000145,Alex Padilla,Senate,Democratic,CA,,CA,Senator,True,2021-01-20,5.9,456856,False,False,False,False,False,False,False,False,False,True,True,True
@@ -455,7 +455,7 @@ B001277,Richard Blumenthal,Senate,Democratic,CT,,CT,Senator,True,2011-01-05,16.0
 C001088,Christopher A. Coons,Senate,Democratic,DE,,DE,Senator,True,2010-11-15,16.1,412390,False,False,False,True,True,True,True,True,True,True,True,True
 B001303,Lisa Blunt Rochester,Senate,Democratic,DE,,DE,Senator,True,2017-01-03,10.0,412689,False,False,False,False,False,False,False,True,True,True,True,True
 M001244,Ashley Moody,Senate,Republican,FL,,FL,Senator,True,2025-01-21,1.9,457033,False,False,False,False,False,False,False,False,False,False,False,True
-S001217,Rick Scott,Senate,Republican,FL,,FL,Senator,True,2019-01-08,7.9,412838,False,False,False,False,False,False,False,False,True,True,True,True
+S001217,Rick Scott,Senate,Republican,FL,,FL,Senator,True,2019-01-08,8.0,412838,False,False,False,False,False,False,False,False,True,True,True,True
 O000174,Jon Ossoff,Senate,Democratic,GA,,GA,Senator,True,2021-01-20,5.9,456857,False,False,False,False,False,False,False,False,False,True,True,True
 W000790,Raphael G. Warnock,Senate,Democratic,GA,,GA,Senator,True,2021-01-20,5.9,456858,False,False,False,False,False,False,False,False,False,True,True,True
 S001194,Brian Schatz,Senate,Democratic,HI,,HI,Senator,True,2012-12-27,14.0,412507,False,False,False,False,True,True,True,True,True,True,True,True
@@ -468,7 +468,7 @@ D000563,Richard J. Durbin,Senate,Democratic,IL,,IL,Senator,True,1983-01-03,44.0,
 D000622,Tammy Duckworth,Senate,Democratic,IL,,IL,Senator,True,2013-01-03,14.0,412533,False,False,False,False,False,True,True,True,True,True,True,True
 B001299,Jim Banks,Senate,Republican,IN,,IN,Senator,True,2017-01-03,10.0,412702,False,False,False,False,False,False,False,True,True,True,True,True
 Y000064,Todd Young,Senate,Republican,IN,,IN,Senator,True,2011-01-05,16.0,412428,False,False,False,False,True,True,True,True,True,True,True,True
-M000934,Jerry Moran,Senate,Republican,KS,,KS,Senator,True,1997-01-07,29.9,400284,True,True,True,True,True,True,True,True,True,True,True,True
+M000934,Jerry Moran,Senate,Republican,KS,,KS,Senator,True,1997-01-07,30.0,400284,True,True,True,True,True,True,True,True,True,True,True,True
 M001198,Roger Marshall,Senate,Republican,KS,,KS,Senator,True,2017-01-03,10.0,412704,False,False,False,False,False,False,False,True,True,True,True,True
 M000355,Mitch McConnell,Senate,Republican,KY,,KY,Senator,True,1985-01-03,42.0,300072,True,True,True,True,True,True,True,True,True,True,True,True
 P000603,Rand Paul,Senate,Republican,KY,,KY,Senator,True,2011-01-05,16.0,412492,False,False,False,False,True,True,True,True,True,True,True,True
@@ -479,7 +479,7 @@ W000817,Elizabeth Warren,Senate,Democratic,MA,,MA,Senator,True,2013-01-03,14.0,4
 A000382,Angela D. Alsobrooks,Senate,Democratic,MD,,MD,Senator,True,2025-01-03,2.0,456965,False,False,False,False,False,False,False,False,False,False,False,True
 V000128,Chris Van Hollen,Senate,Democratic,MD,,MD,Senator,True,2003-01-07,24.0,400415,True,True,True,True,True,True,True,True,True,True,True,True
 K000383,"Angus S. King, Jr.",Senate,Independent,ME,,ME,Senator,True,2013-01-03,14.0,412545,False,False,False,False,False,True,True,True,True,True,True,True
-C001035,Susan M. Collins,Senate,Republican,ME,,ME,Senator,True,1997-01-07,29.9,300025,True,True,True,True,True,True,True,True,True,True,True,True
+C001035,Susan M. Collins,Senate,Republican,ME,,ME,Senator,True,1997-01-07,30.0,300025,True,True,True,True,True,True,True,True,True,True,True,True
 S001208,Elissa Slotkin,Senate,Democratic,MI,,MI,Senator,True,2019-01-03,8.0,412784,False,False,False,False,False,False,False,False,True,True,True,True
 P000595,Gary C. Peters,Senate,Democratic,MI,,MI,Senator,True,2009-01-06,18.0,412305,False,False,False,True,True,True,True,True,True,True,True,True
 K000367,Amy Klobuchar,Senate,Democratic,MN,,MN,Senator,True,2007-01-04,20.0,412242,False,False,True,True,True,True,True,True,True,True,True,True
@@ -518,7 +518,7 @@ R000122,Jack Reed,Senate,Democratic,RI,,RI,Senator,True,1991-01-03,36.0,300081,T
 W000802,Sheldon Whitehouse,Senate,Democratic,RI,,RI,Senator,True,2007-01-04,20.0,412247,False,False,True,True,True,True,True,True,True,True,True,True
 G000608,Darline Graham,Senate,Republican,SC,,SC,Senator,True,2026-07-14,0.4,457044,False,False,False,False,False,False,False,False,False,False,False,True
 S001184,Tim Scott,Senate,Republican,SC,,SC,Senator,True,2011-01-05,16.0,412471,False,False,False,False,True,True,True,True,True,True,True,True
-T000250,John Thune,Senate,Republican,SD,,SD,Senator,True,1997-01-07,29.9,400546,False,True,True,True,True,True,True,True,True,True,True,True
+T000250,John Thune,Senate,Republican,SD,,SD,Senator,True,1997-01-07,30.0,400546,False,True,True,True,True,True,True,True,True,True,True,True
 R000605,Mike Rounds,Senate,Republican,SD,,SD,Senator,True,2015-01-06,12.0,412669,False,False,False,False,False,False,True,True,True,True,True,True
 H000601,Bill Hagerty,Senate,Republican,TN,,TN,Senator,True,2021-01-03,6.0,456798,False,False,False,False,False,False,False,False,False,True,True,True
 B001243,Marsha Blackburn,Senate,Republican,TN,,TN,Senator,True,2003-01-07,24.0,400032,True,True,True,True,True,True,True,True,True,True,True,True
