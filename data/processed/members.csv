@@ -33,7 +33,7 @@ K000389,Ro Khanna,House,Democratic,CA,17,CA-17,Representative,True,2017-01-03,10
 L000397,Zoe Lofgren,House,Democratic,CA,18,CA-18,Representative,True,1995-01-04,32.0,400245,True,True,True,True,True,True,True,True,True,True,True,True
 P000613,Jimmy Panetta,House,Democratic,CA,19,CA-19,Representative,True,2017-01-03,10.0,412685,False,False,False,False,False,False,False,True,True,True,True,True
 H001068,Jared Huffman,House,Democratic,CA,2,CA-2,Representative,True,2013-01-03,14.0,412511,False,False,False,False,False,True,True,True,True,True,True,True
-F000480,Vince Fong,House,Republican,CA,20,CA-20,Representative,True,2024-06-03,2.5,456958,False,False,False,False,False,False,False,False,False,False,True,True
+F000480,Vince Fong,House,Republican,CA,20,CA-20,Representative,True,2024-06-03,2.6,456958,False,False,False,False,False,False,False,False,False,False,True,True
 C001059,Jim Costa,House,Democratic,CA,21,CA-21,Representative,True,2005-01-04,22.0,400618,False,True,True,True,True,True,True,True,True,True,True,True
 V000129,David G. Valadao,House,Republican,CA,22,CA-22,Representative,True,2013-01-03,14.0,412515,False,False,False,False,False,True,True,True,False,True,True,True
 O000019,Jay Obernolte,House,Republican,CA,23,CA-23,Representative,True,2021-01-03,6.0,456801,False,False,False,False,False,False,False,False,False,True,True,True
@@ -381,7 +381,7 @@ N000026,Troy E. Nehls,House,Republican,TX,22,TX-22,Representative,True,2021-01-0
 V000134,Beth Van Duyne,House,Republican,TX,24,TX-24,Representative,True,2021-01-03,6.0,456850,False,False,False,False,False,False,False,False,False,True,True,True
 W000816,Roger Williams,House,Republican,TX,25,TX-25,Representative,True,2013-01-03,14.0,412578,False,False,False,False,False,True,True,True,True,True,True,True
 G000603,Brandon Gill,House,Republican,TX,26,TX-26,Representative,True,2025-01-03,2.0,457023,False,False,False,False,False,False,False,False,False,False,False,True
-C001115,Michael Cloud,House,Republican,TX,27,TX-27,Representative,True,2018-07-10,8.4,412746,False,False,False,False,False,False,False,True,True,True,True,True
+C001115,Michael Cloud,House,Republican,TX,27,TX-27,Representative,True,2018-07-10,8.5,412746,False,False,False,False,False,False,False,True,True,True,True,True
 C001063,Henry Cuellar,House,Democratic,TX,28,TX-28,Representative,True,2005-01-04,22.0,400657,False,True,True,True,True,True,True,True,True,True,True,True
 G000587,Sylvia R. Garcia,House,Democratic,TX,29,TX-29,Representative,True,2019-01-03,8.0,412827,False,False,False,False,False,False,False,False,True,True,True,True
 S001224,Keith Self,House,Republican,TX,3,TX-3,Representative,True,2023-01-03,4.0,456941,False,False,False,False,False,False,False,False,False,False,True,True
