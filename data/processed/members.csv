@@ -48,7 +48,6 @@ F000483,Laura Friedman,House,Democratic,CA,30,CA-30,Representative,True,2025-01-
 C001123,"Gilbert Ray Cisneros, Jr.",House,Democratic,CA,31,CA-31,Representative,True,2019-01-03,8.0,412757,False,False,False,False,False,False,False,False,True,False,False,True
 S000344,Brad Sherman,House,Democratic,CA,32,CA-32,Representative,True,1997-01-07,30.0,400371,True,True,True,True,True,True,True,True,True,True,True,True
 A000371,Pete Aguilar,House,Democratic,CA,33,CA-33,Representative,True,2015-01-06,12.0,412615,False,False,False,False,False,False,True,True,True,True,True,True
-G000585,Jimmy Gomez,House,Democratic,CA,34,CA-34,Representative,True,2017-07-11,9.4,412739,False,False,False,False,False,False,False,True,True,True,True,True
 T000474,Norma J. Torres,House,Democratic,CA,35,CA-35,Representative,True,2015-01-06,12.0,412617,False,False,False,False,False,False,True,True,True,True,True,True
 L000582,Ted Lieu,House,Democratic,CA,36,CA-36,Representative,True,2015-01-06,12.0,412616,False,False,False,False,False,False,True,True,True,True,True,True
 K000400,Sydney Kamlager-Dove,House,Democratic,CA,37,CA-37,Representative,True,2023-01-03,4.0,456884,False,False,False,False,False,False,False,False,False,False,True,True
@@ -76,7 +75,6 @@ H001090,Josh Harder,House,Democratic,CA,9,CA-9,Representative,True,2019-01-03,8.
 D000197,Diana DeGette,House,Democratic,CO,1,CO-1,Representative,True,1997-01-07,30.0,400101,True,True,True,True,True,True,True,True,True,True,True,True
 N000191,Joe Neguse,House,Democratic,CO,2,CO-2,Representative,True,2019-01-03,8.0,412761,False,False,False,False,False,False,False,False,True,True,True,True
 H001100,Jeff Hurd,House,Republican,CO,3,CO-3,Representative,True,2025-01-03,2.0,456982,False,False,False,False,False,False,False,False,False,False,False,True
-B000825,Lauren Boebert,House,Republican,CO,4,CO-4,Representative,True,2021-01-03,6.0,456805,False,False,False,False,False,False,False,False,False,True,True,True
 C001137,Jeff Crank,House,Republican,CO,5,CO-5,Representative,True,2025-01-03,2.0,456983,False,False,False,False,False,False,False,False,False,False,False,True
 C001121,Jason Crow,House,Democratic,CO,6,CO-6,Representative,True,2019-01-03,8.0,412762,False,False,False,False,False,False,False,False,True,True,True,True
 P000620,Brittany Pettersen,House,Democratic,CO,7,CO-7,Representative,True,2023-01-03,4.0,456886,False,False,False,False,False,False,False,False,False,False,True,True
@@ -227,7 +225,7 @@ A000379,Mark Alford,House,Republican,MO,4,MO-4,Representative,True,2023-01-03,4.
 C001061,Emanuel Cleaver,House,Democratic,MO,5,MO-5,Representative,True,2005-01-04,22.0,400639,False,True,True,True,True,True,True,True,True,True,True,True
 G000546,Sam Graves,House,Republican,MO,6,MO-6,Representative,True,2001-01-03,26.0,400158,True,True,True,True,True,True,True,True,True,True,True,True
 B001316,Eric Burlison,House,Republican,MO,7,MO-7,Representative,True,2023-01-03,4.0,456910,False,False,False,False,False,False,False,False,False,False,True,True
-S001195,Jason Smith,House,Republican,MO,8,MO-8,Representative,True,2013-06-04,13.5,412596,False,False,False,False,False,True,True,True,True,True,True,True
+S001195,Jason Smith,House,Republican,MO,8,MO-8,Representative,True,2013-06-04,13.6,412596,False,False,False,False,False,True,True,True,True,True,True,True
 K000404,Kimberlyn King-Hinds,House,Republican,MP,At-Large,MP-AL,Delegate/Resident Commissioner,False,2025-01-03,2.0,456999,False,False,False,False,False,False,False,False,False,False,False,True
 K000388,Trent Kelly,House,Republican,MS,1,MS-1,Representative,True,2015-06-09,11.5,412673,False,False,False,False,False,False,True,True,True,True,True,True
 T000193,Bennie G. Thompson,House,Democratic,MS,2,MS-2,Representative,True,1993-04-20,33.7,400402,True,True,True,True,True,True,True,True,True,True,True,True
@@ -360,7 +358,7 @@ F000459,"Charles J. ""Chuck"" Fleischmann",House,Republican,TN,3,TN-3,Representa
 D000616,Scott DesJarlais,House,Republican,TN,4,TN-4,Representative,True,2011-01-05,16.0,412477,False,False,False,False,True,True,True,True,True,True,True,True
 O000175,Andrew Ogles,House,Republican,TN,5,TN-5,Representative,True,2023-01-03,4.0,456939,False,False,False,False,False,False,False,False,False,False,True,True
 R000612,John W. Rose,House,Republican,TN,6,TN-6,Representative,True,2019-01-03,8.0,412818,False,False,False,False,False,False,False,False,True,True,True,True
-V000139,Matt Van Epps,House,Republican,TN,7,TN-7,Representative,True,2025-12-04,1.0,457038,False,False,False,False,False,False,False,False,False,False,False,True
+V000139,Matt Van Epps,House,Republican,TN,7,TN-7,Representative,True,2025-12-04,1.1,457038,False,False,False,False,False,False,False,False,False,False,False,True
 K000392,David Kustoff,House,Republican,TN,8,TN-8,Representative,True,2017-01-03,10.0,412724,False,False,False,False,False,False,False,True,True,True,True,True
 C001068,Steve Cohen,House,Democratic,TN,9,TN-9,Representative,True,2007-01-04,20.0,412236,False,False,True,True,True,True,True,True,True,True,True,True
 M001224,Nathaniel Moran,House,Republican,TX,1,TX-1,Representative,True,2023-01-03,4.0,456940,False,False,False,False,False,False,False,False,False,False,True,True
