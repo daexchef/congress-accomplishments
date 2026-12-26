@@ -497,7 +497,7 @@ R000618,Pete Ricketts,Senate,Republican,NE,,NE,Senator,True,2023-01-23,3.9,45695
 S001181,Jeanne Shaheen,Senate,Democratic,NH,,NH,Senator,True,2009-01-06,18.0,412323,False,False,False,True,True,True,True,True,True,True,True,True
 H001076,Margaret Wood Hassan,Senate,Democratic,NH,,NH,Senator,True,2017-01-03,10.0,412680,False,False,False,False,False,False,False,True,True,True,True,True
 K000394,Andy Kim,Senate,Democratic,NJ,,NJ,Senator,True,2019-01-03,8.0,412797,False,False,False,False,False,False,False,False,True,True,True,True
-B001288,Cory A. Booker,Senate,Democratic,NJ,,NJ,Senator,True,2013-10-31,13.1,412598,False,False,False,False,False,True,True,True,True,True,True,True
+B001288,Cory A. Booker,Senate,Democratic,NJ,,NJ,Senator,True,2013-10-31,13.2,412598,False,False,False,False,False,True,True,True,True,True,True,True
 L000570,Ben Ray Luján,Senate,Democratic,NM,,NM,Senator,True,2009-01-06,18.0,412293,False,False,False,True,True,True,True,True,True,True,True,True
 H001046,Martin Heinrich,Senate,Democratic,NM,,NM,Senator,True,2009-01-06,18.0,412281,False,False,False,True,True,True,True,True,True,True,True,True
 C001113,Catherine Cortez Masto,Senate,Democratic,NV,,NV,Senator,True,2017-01-03,10.0,412681,False,False,False,False,False,False,False,True,True,True,True,True
@@ -514,7 +514,7 @@ M001243,David McCormick,Senate,Republican,PA,,PA,Senator,True,2025-01-03,2.0,456
 F000479,John Fetterman,Senate,Democratic,PA,,PA,Senator,True,2023-01-03,4.0,456877,False,False,False,False,False,False,False,False,False,False,True,True
 R000122,Jack Reed,Senate,Democratic,RI,,RI,Senator,True,1991-01-03,36.0,300081,True,True,True,True,True,True,True,True,True,True,True,True
 W000802,Sheldon Whitehouse,Senate,Democratic,RI,,RI,Senator,True,2007-01-04,20.0,412247,False,False,True,True,True,True,True,True,True,True,True,True
-G000608,Darline Graham,Senate,Republican,SC,,SC,Senator,True,2026-07-14,0.4,457044,False,False,False,False,False,False,False,False,False,False,False,True
+G000608,Darline Graham,Senate,Republican,SC,,SC,Senator,True,2026-07-14,0.5,457044,False,False,False,False,False,False,False,False,False,False,False,True
 S001184,Tim Scott,Senate,Republican,SC,,SC,Senator,True,2011-01-05,16.0,412471,False,False,False,False,True,True,True,True,True,True,True,True
 T000250,John Thune,Senate,Republican,SD,,SD,Senator,True,1997-01-07,30.0,400546,False,True,True,True,True,True,True,True,True,True,True,True
 R000605,Mike Rounds,Senate,Republican,SD,,SD,Senator,True,2015-01-06,12.0,412669,False,False,False,False,False,False,True,True,True,True,True,True
