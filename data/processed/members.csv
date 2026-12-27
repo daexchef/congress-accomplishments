@@ -227,7 +227,7 @@ G000546,Sam Graves,House,Republican,MO,6,MO-6,Representative,True,2001-01-03,26.
 B001316,Eric Burlison,House,Republican,MO,7,MO-7,Representative,True,2023-01-03,4.0,456910,False,False,False,False,False,False,False,False,False,False,True,True
 S001195,Jason Smith,House,Republican,MO,8,MO-8,Representative,True,2013-06-04,13.6,412596,False,False,False,False,False,True,True,True,True,True,True,True
 K000404,Kimberlyn King-Hinds,House,Republican,MP,At-Large,MP-AL,Delegate/Resident Commissioner,False,2025-01-03,2.0,456999,False,False,False,False,False,False,False,False,False,False,False,True
-K000388,Trent Kelly,House,Republican,MS,1,MS-1,Representative,True,2015-06-09,11.5,412673,False,False,False,False,False,False,True,True,True,True,True,True
+K000388,Trent Kelly,House,Republican,MS,1,MS-1,Representative,True,2015-06-09,11.6,412673,False,False,False,False,False,False,True,True,True,True,True,True
 T000193,Bennie G. Thompson,House,Democratic,MS,2,MS-2,Representative,True,1993-04-20,33.7,400402,True,True,True,True,True,True,True,True,True,True,True,True
 G000591,Michael Guest,House,Republican,MS,3,MS-3,Representative,True,2019-01-03,8.0,412793,False,False,False,False,False,False,False,False,True,True,True,True
 E000235,Mike Ezell,House,Republican,MS,4,MS-4,Representative,True,2023-01-03,4.0,456911,False,False,False,False,False,False,False,False,False,False,True,True
@@ -458,7 +458,7 @@ O000174,Jon Ossoff,Senate,Democratic,GA,,GA,Senator,True,2021-01-20,5.9,456857,F
 W000790,Raphael G. Warnock,Senate,Democratic,GA,,GA,Senator,True,2021-01-20,5.9,456858,False,False,False,False,False,False,False,False,False,True,True,True
 S001194,Brian Schatz,Senate,Democratic,HI,,HI,Senator,True,2012-12-27,14.0,412507,False,False,False,False,True,True,True,True,True,True,True,True
 H001042,Mazie K. Hirono,Senate,Democratic,HI,,HI,Senator,True,2007-01-04,20.0,412200,False,False,True,True,True,True,True,True,True,True,True,True
-G000386,Chuck Grassley,Senate,Republican,IA,,IA,Senator,True,1975-01-14,51.9,300048,True,True,True,True,True,True,True,True,True,True,True,True
+G000386,Chuck Grassley,Senate,Republican,IA,,IA,Senator,True,1975-01-14,52.0,300048,True,True,True,True,True,True,True,True,True,True,True,True
 E000295,Joni Ernst,Senate,Republican,IA,,IA,Senator,True,2015-01-06,12.0,412667,False,False,False,False,False,False,True,True,True,True,True,True
 R000584,James E. Risch,Senate,Republican,ID,,ID,Senator,True,2009-01-06,18.0,412322,False,False,False,True,True,True,True,True,True,True,True,True
 C000880,Mike Crapo,Senate,Republican,ID,,ID,Senator,True,1993-01-05,34.0,300030,True,True,True,True,True,True,True,True,True,True,True,True
@@ -472,7 +472,7 @@ M000355,Mitch McConnell,Senate,Republican,KY,,KY,Senator,True,1985-01-03,42.0,30
 P000603,Rand Paul,Senate,Republican,KY,,KY,Senator,True,2011-01-05,16.0,412492,False,False,False,False,True,True,True,True,True,True,True,True
 C001075,Bill Cassidy,Senate,Republican,LA,,LA,Senator,True,2009-01-06,18.0,412269,False,False,False,True,True,True,True,True,True,True,True,True
 K000393,John Kennedy,Senate,Republican,LA,,LA,Senator,True,2017-01-03,10.0,412679,False,False,False,False,False,False,False,True,True,True,True,True
-M000133,Edward J. Markey,Senate,Democratic,MA,,MA,Senator,True,1975-01-14,51.9,400253,True,True,True,True,True,True,True,True,True,True,True,True
+M000133,Edward J. Markey,Senate,Democratic,MA,,MA,Senator,True,1975-01-14,52.0,400253,True,True,True,True,True,True,True,True,True,True,True,True
 W000817,Elizabeth Warren,Senate,Democratic,MA,,MA,Senator,True,2013-01-03,14.0,412542,False,False,False,False,False,True,True,True,True,True,True,True
 A000382,Angela D. Alsobrooks,Senate,Democratic,MD,,MD,Senator,True,2025-01-03,2.0,456965,False,False,False,False,False,False,False,False,False,False,False,True
 V000128,Chris Van Hollen,Senate,Democratic,MD,,MD,Senator,True,2003-01-07,24.0,400415,True,True,True,True,True,True,True,True,True,True,True,True
