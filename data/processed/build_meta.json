@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-27T12:27:33.185916+00:00",
-  "previous_built_at": "2026-12-26T12:13:51.554442+00:00",
+  "built_at": "2026-12-27T14:46:34.544335+00:00",
+  "previous_built_at": "2026-12-27T12:27:33.185916+00:00",
   "congresses": [
     108,
     109,
@@ -16,6 +16,16 @@
     119
   ],
   "refreshed_congresses": [
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
     118,
     119
   ],
@@ -26,12 +36,16 @@
   "bills_incorporated_only": 790,
   "bills_commemorative": 2746,
   "related_type_counts": {
-    "Related bill": 17001,
-    "Identical bill": 7832,
+    "Related bill": 95665,
+    "Identical bill": 29663,
     "Cross-Congress related bill": 3482,
+    "Text similarities": 1945,
+    "Procedurally-related": 452,
+    "Companion bill": 398,
     "Contained in public law": 237,
     "Public law contains the text": 232,
-    "Text similarities": 59,
+    "Related document": 176,
+    "Procedurally related": 24,
     "Companion bill (primary)": 23,
     "Companion bill (secondary)": 23,
     "PrimaryCompanionBillBecameLaw": 6,
@@ -90,11 +104,11 @@
       "laws_enacted_total": 0
     },
     "119": {
-      "bills_introduced_total": 12,
+      "bills_introduced_total": 0,
       "laws_enacted_total": 0
     },
     "career": {
-      "bills_introduced_total": 12,
+      "bills_introduced_total": 0,
       "laws_enacted_total": 0
     }
   },
