@@ -21,7 +21,7 @@ C001133,Juan Ciscomani,House,Republican,AZ,6,AZ-6,Representative,True,2023-01-03
 G000606,Adelita S. Grijalva,House,Democratic,AZ,7,AZ-7,Representative,True,2025-11-12,1.1,457037,False,False,False,False,False,False,False,False,False,False,False,True
 H001098,Abraham J. Hamadeh,House,Republican,AZ,8,AZ-8,Representative,True,2025-01-03,2.0,456973,False,False,False,False,False,False,False,False,False,False,False,True
 G000565,Paul A. Gosar,House,Republican,AZ,9,AZ-9,Representative,True,2011-01-05,16.0,412397,False,False,False,False,True,True,True,True,True,True,True,True
-G000607,James Gallagher,House,Republican,CA,1,CA-1,Representative,True,2026-06-10,0.5,457043,False,False,False,False,False,False,False,False,False,False,False,True
+G000607,James Gallagher,House,Republican,CA,1,CA-1,Representative,True,2026-06-10,0.6,457043,False,False,False,False,False,False,False,False,False,False,False,True
 D000623,Mark DeSaulnier,House,Democratic,CA,10,CA-10,Representative,True,2015-01-06,12.0,412613,False,False,False,False,False,False,True,True,True,True,True,True
 P000197,Nancy Pelosi,House,Democratic,CA,11,CA-11,Representative,True,1987-01-06,40.0,400314,True,True,True,True,True,True,True,True,True,True,True,True
 S001231,Lateefah Simon,House,Democratic,CA,12,CA-12,Representative,True,2025-01-03,2.0,456974,False,False,False,False,False,False,False,False,False,False,False,True
@@ -41,7 +41,7 @@ C001112,Salud O. Carbajal,House,Democratic,CA,24,CA-24,Representative,True,2017-
 R000599,Raul Ruiz,House,Democratic,CA,25,CA-25,Representative,True,2013-01-03,14.0,412519,False,False,False,False,False,True,True,True,True,True,True,True
 B001285,Julia Brownley,House,Democratic,CA,26,CA-26,Representative,True,2013-01-03,14.0,412516,False,False,False,False,False,True,True,True,True,True,True,True
 W000830,George Whitesides,House,Democratic,CA,27,CA-27,Representative,True,2025-01-03,2.0,456977,False,False,False,False,False,False,False,False,False,False,False,True
-C001080,Judy Chu,House,Democratic,CA,28,CA-28,Representative,True,2009-07-16,17.4,412379,False,False,False,True,True,True,True,True,True,True,True,True
+C001080,Judy Chu,House,Democratic,CA,28,CA-28,Representative,True,2009-07-16,17.5,412379,False,False,False,True,True,True,True,True,True,True,True,True
 R000620,Luz M. Rivas,House,Democratic,CA,29,CA-29,Representative,True,2025-01-03,2.0,456978,False,False,False,False,False,False,False,False,False,False,False,True
 K000401,Kevin Kiley,House,Independent,CA,3,CA-3,Representative,True,2023-01-03,4.0,456881,False,False,False,False,False,False,False,False,False,False,True,True
 F000483,Laura Friedman,House,Democratic,CA,30,CA-30,Representative,True,2025-01-03,2.0,456979,False,False,False,False,False,False,False,False,False,False,False,True
@@ -311,7 +311,7 @@ J000289,Jim Jordan,House,Republican,OH,4,OH-4,Representative,True,2007-01-04,20.
 L000566,Robert E. Latta,House,Republican,OH,5,OH-5,Representative,True,2007-12-13,19.0,412256,False,False,True,True,True,True,True,True,True,True,True,True
 R000619,Michael A. Rulli,House,Republican,OH,6,OH-6,Representative,True,2024-06-11,2.5,456959,False,False,False,False,False,False,False,False,False,False,True,True
 M001222,Max L. Miller,House,Republican,OH,7,OH-7,Representative,True,2023-01-03,4.0,456929,False,False,False,False,False,False,False,False,False,False,True,True
-D000626,Warren Davidson,House,Republican,OH,8,OH-8,Representative,True,2016-06-09,10.5,412675,False,False,False,False,False,False,True,True,True,True,True,True
+D000626,Warren Davidson,House,Republican,OH,8,OH-8,Representative,True,2016-06-09,10.6,412675,False,False,False,False,False,False,True,True,True,True,True,True
 K000009,Marcy Kaptur,House,Democratic,OH,9,OH-9,Representative,True,1983-01-03,44.0,400211,True,True,True,True,True,True,True,True,True,True,True,True
 T000493,Mark Tedford,House,Republican,OK,1,OK-1,Representative,True,2026-11-30,0.1,456789,False,False,False,False,False,False,False,False,False,False,False,True
 B001317,Josh Brecheen,House,Republican,OK,2,OK-2,Representative,True,2023-01-03,4.0,456931,False,False,False,False,False,False,False,False,False,False,True,True
@@ -532,7 +532,7 @@ C000127,Maria Cantwell,Senate,Democratic,WA,,WA,Senator,True,1993-01-05,34.0,300
 M001111,Patty Murray,Senate,Democratic,WA,,WA,Senator,True,1993-01-05,34.0,300076,True,True,True,True,True,True,True,True,True,True,True,True
 J000293,Ron Johnson,Senate,Republican,WI,,WI,Senator,True,2011-01-05,16.0,412496,False,False,False,False,True,True,True,True,True,True,True,True
 B001230,Tammy Baldwin,Senate,Democratic,WI,,WI,Senator,True,1999-01-06,28.0,400013,True,True,True,True,True,True,True,True,True,True,True,True
-J000312,James C. Justice,Senate,Republican,WV,,WV,Senator,True,2025-01-14,1.9,456969,False,False,False,False,False,False,False,False,False,False,False,True
+J000312,James C. Justice,Senate,Republican,WV,,WV,Senator,True,2025-01-14,2.0,456969,False,False,False,False,False,False,False,False,False,False,False,True
 C001047,Shelley Moore Capito,Senate,Republican,WV,,WV,Senator,True,2001-01-03,26.0,400061,True,True,True,True,True,True,True,True,True,True,True,True
 L000571,Cynthia M. Lummis,Senate,Republican,WY,,WY,Senator,True,2009-01-06,18.0,412294,False,False,False,True,True,True,True,False,False,True,True,True
 B001261,John Barrasso,Senate,Republican,WY,,WY,Senator,True,2007-06-25,19.5,412251,False,False,True,True,True,True,True,True,True,True,True,True
