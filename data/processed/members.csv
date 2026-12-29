@@ -70,7 +70,7 @@ J000305,Sara Jacobs,House,Democratic,CA,51,CA-51,Representative,True,2021-01-03,
 V000130,Juan Vargas,House,Democratic,CA,52,CA-52,Representative,True,2013-01-03,14.0,412522,False,False,False,False,False,True,True,True,True,True,True,True
 B001287,Ami Bera,House,Democratic,CA,6,CA-6,Representative,True,2013-01-03,14.0,412512,False,False,False,False,False,True,True,True,True,True,True,True
 M001163,Doris O. Matsui,House,Democratic,CA,7,CA-7,Representative,True,2005-03-10,21.8,400663,False,True,True,True,True,True,True,True,True,True,True,True
-G000559,John Garamendi,House,Democratic,CA,8,CA-8,Representative,True,2009-11-03,17.1,412382,False,False,False,True,True,True,True,True,True,True,True,True
+G000559,John Garamendi,House,Democratic,CA,8,CA-8,Representative,True,2009-11-03,17.2,412382,False,False,False,True,True,True,True,True,True,True,True,True
 H001090,Josh Harder,House,Democratic,CA,9,CA-9,Representative,True,2019-01-03,8.0,412754,False,False,False,False,False,False,False,False,True,True,True,True
 D000197,Diana DeGette,House,Democratic,CO,1,CO-1,Representative,True,1997-01-07,30.0,400101,True,True,True,True,True,True,True,True,True,True,True,True
 N000191,Joe Neguse,House,Democratic,CO,2,CO-2,Representative,True,2019-01-03,8.0,412761,False,False,False,False,False,False,False,False,True,True,True,True
@@ -275,7 +275,7 @@ H001066,Steven Horsford,House,Democratic,NV,4,NV-4,Representative,True,2013-01-0
 L000598,Nick LaLota,House,Republican,NY,1,NY-1,Representative,True,2023-01-03,4.0,456920,False,False,False,False,False,False,False,False,False,False,True,True
 G000599,Daniel S. Goldman,House,Democratic,NY,10,NY-10,Representative,True,2023-01-03,4.0,456923,False,False,False,False,False,False,False,False,False,False,True,True
 M000317,Nicole Malliotakis,House,Republican,NY,11,NY-11,Representative,True,2021-01-03,6.0,456837,False,False,False,False,False,False,False,False,False,True,True,True
-N000002,Jerrold Nadler,House,Democratic,NY,12,NY-12,Representative,True,1992-11-03,34.1,400289,True,True,True,True,True,True,True,True,True,True,True,True
+N000002,Jerrold Nadler,House,Democratic,NY,12,NY-12,Representative,True,1992-11-03,34.2,400289,True,True,True,True,True,True,True,True,True,True,True,True
 E000297,Adriano Espaillat,House,Democratic,NY,13,NY-13,Representative,True,2017-01-03,10.0,412718,False,False,False,False,False,False,False,True,True,True,True,True
 O000172,Alexandria Ocasio-Cortez,House,Democratic,NY,14,NY-14,Representative,True,2019-01-03,8.0,412804,False,False,False,False,False,False,False,False,True,True,True,True
 T000486,Ritchie Torres,House,Democratic,NY,15,NY-15,Representative,True,2021-01-03,6.0,456838,False,False,False,False,False,False,False,False,False,True,True,True
