@@ -172,7 +172,7 @@ M001220,Morgan McGarvey,House,Democratic,KY,3,KY-3,Representative,True,2023-01-0
 M001184,Thomas Massie,House,Republican,KY,4,KY-4,Representative,True,2012-11-13,14.1,412503,False,False,False,False,True,True,True,True,True,True,True,True
 R000395,Harold Rogers,House,Republican,KY,5,KY-5,Representative,True,1981-01-05,46.0,400340,True,True,True,True,True,True,True,True,True,True,True,True
 B001282,Andy Barr,House,Republican,KY,6,KY-6,Representative,True,2013-01-03,14.0,412541,False,False,False,False,False,True,True,True,True,True,True,True
-S001176,Steve Scalise,House,Republican,LA,1,LA-1,Representative,True,2008-05-07,18.6,412261,False,False,True,True,True,True,True,True,True,True,True,True
+S001176,Steve Scalise,House,Republican,LA,1,LA-1,Representative,True,2008-05-07,18.7,412261,False,False,True,True,True,True,True,True,True,True,True,True
 C001125,Troy A. Carter,House,Democratic,LA,2,LA-2,Representative,True,2021-05-11,5.6,456860,False,False,False,False,False,False,False,False,False,True,True,True
 H001077,Clay Higgins,House,Republican,LA,3,LA-3,Representative,True,2017-01-03,10.0,412705,False,False,False,False,False,False,False,True,True,True,True,True
 J000299,Mike Johnson,House,Republican,LA,4,LA-4,Representative,True,2017-01-03,10.0,412706,False,False,False,False,False,False,False,True,True,True,True,True
@@ -182,7 +182,7 @@ N000015,Richard E. Neal,House,Democratic,MA,1,MA-1,Representative,True,1989-01-0
 M000312,James P. McGovern,House,Democratic,MA,2,MA-2,Representative,True,1997-01-07,30.0,400263,True,True,True,True,True,True,True,True,True,True,True,True
 T000482,Lori Trahan,House,Democratic,MA,3,MA-3,Representative,True,2019-01-03,8.0,412781,False,False,False,False,False,False,False,False,True,True,True,True
 A000148,Jake Auchincloss,House,Democratic,MA,4,MA-4,Representative,True,2021-01-03,6.0,456825,False,False,False,False,False,False,False,False,False,True,True,True
-C001101,Katherine M. Clark,House,Democratic,MA,5,MA-5,Representative,True,2013-12-12,13.0,412600,False,False,False,False,False,True,True,True,True,True,True,True
+C001101,Katherine M. Clark,House,Democratic,MA,5,MA-5,Representative,True,2013-12-12,13.1,412600,False,False,False,False,False,True,True,True,True,True,True,True
 M001196,Seth Moulton,House,Democratic,MA,6,MA-6,Representative,True,2015-01-06,12.0,412632,False,False,False,False,False,False,True,True,True,True,True,True
 P000617,Ayanna Pressley,House,Democratic,MA,7,MA-7,Representative,True,2019-01-03,8.0,412782,False,False,False,False,False,False,False,False,True,True,True,True
 L000562,Stephen F. Lynch,House,Democratic,MA,8,MA-8,Representative,True,2001-10-23,25.2,400249,True,True,True,True,True,True,True,True,True,True,True,True
@@ -432,7 +432,7 @@ M001160,Gwen Moore,House,Democratic,WI,4,WI-4,Representative,True,2005-01-04,22.
 F000471,Scott Fitzgerald,House,Republican,WI,5,WI-5,Representative,True,2021-01-03,6.0,456855,False,False,False,False,False,False,False,False,False,True,True,True
 G000576,Glenn Grothman,House,Republican,WI,6,WI-6,Representative,True,2015-01-06,12.0,412661,False,False,False,False,False,False,True,True,True,True,True,True
 T000165,Thomas P. Tiffany,House,Republican,WI,7,WI-7,Representative,True,2020-05-19,6.6,456791,False,False,False,False,False,False,False,False,True,True,True,True
-W000829,Tony Wied,House,Republican,WI,8,WI-8,Representative,True,2024-11-05,2.1,456963,False,False,False,False,False,False,False,False,False,False,True,True
+W000829,Tony Wied,House,Republican,WI,8,WI-8,Representative,True,2024-11-05,2.2,456963,False,False,False,False,False,False,False,False,False,False,True,True
 M001205,Carol D. Miller,House,Republican,WV,1,WV-1,Representative,True,2019-01-03,8.0,412837,False,False,False,False,False,False,False,False,True,True,True,True
 M001235,Riley M. Moore,House,Republican,WV,2,WV-2,Representative,True,2025-01-03,2.0,457031,False,False,False,False,False,False,False,False,False,False,False,True
 H001096,Harriet M. Hageman,House,Republican,WY,At-Large,WY-AL,Representative,True,2023-01-03,4.0,456951,False,False,False,False,False,False,False,False,False,False,True,True
