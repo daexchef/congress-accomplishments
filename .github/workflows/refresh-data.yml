@@ -67,7 +67,7 @@ jobs:
           if [ "${{ steps.mode.outputs.mode }}" = "career" ]; then
             python scripts/build_dataset.py --career --force-congresses 118 119
           else
-            python scripts/build_dataset.py --congresses 118 119 --force
+            python scripts/build_dataset.py --force
           fi
 
       - name: Commit and push if changed
