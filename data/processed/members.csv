@@ -308,7 +308,7 @@ C001126,Mike Carey,House,Republican,OH,15,OH-15,Representative,True,2021-11-04,5
 T000490,David J. Taylor,House,Republican,OH,2,OH-2,Representative,True,2025-01-03,2.0,457014,False,False,False,False,False,False,False,False,False,False,False,True
 B001281,Joyce Beatty,House,Democratic,OH,3,OH-3,Representative,True,2013-01-03,14.0,412565,False,False,False,False,False,True,True,True,True,True,True,True
 J000289,Jim Jordan,House,Republican,OH,4,OH-4,Representative,True,2007-01-04,20.0,412226,False,False,True,True,True,True,True,True,True,True,True,True
-L000566,Robert E. Latta,House,Republican,OH,5,OH-5,Representative,True,2007-12-13,19.0,412256,False,False,True,True,True,True,True,True,True,True,True,True
+L000566,Robert E. Latta,House,Republican,OH,5,OH-5,Representative,True,2007-12-13,19.1,412256,False,False,True,True,True,True,True,True,True,True,True,True
 R000619,Michael A. Rulli,House,Republican,OH,6,OH-6,Representative,True,2024-06-11,2.6,456959,False,False,False,False,False,False,False,False,False,False,True,True
 M001222,Max L. Miller,House,Republican,OH,7,OH-7,Representative,True,2023-01-03,4.0,456929,False,False,False,False,False,False,False,False,False,False,True,True
 D000626,Warren Davidson,House,Republican,OH,8,OH-8,Representative,True,2016-06-09,10.6,412675,False,False,False,False,False,False,True,True,True,True,True,True
@@ -342,7 +342,7 @@ M001230,Ryan Mackenzie,House,Republican,PA,7,PA-7,Representative,True,2025-01-03
 B001327,"Robert P. Bresnahan, Jr.",House,Republican,PA,8,PA-8,Representative,True,2025-01-03,2.0,457018,False,False,False,False,False,False,False,False,False,False,False,True
 M001204,Daniel Meuser,House,Republican,PA,9,PA-9,Representative,True,2019-01-03,8.0,412811,False,False,False,False,False,False,False,False,True,True,True,True
 H001103,Pablo José Hernández,House,Democratic,PR,At-Large,PR-AL,Delegate/Resident Commissioner,False,2025-01-03,2.0,457019,False,False,False,False,False,False,False,False,False,False,False,True
-A000380,Gabe Amo,House,Democratic,RI,1,RI-1,Representative,True,2023-11-07,3.1,456955,False,False,False,False,False,False,False,False,False,False,True,True
+A000380,Gabe Amo,House,Democratic,RI,1,RI-1,Representative,True,2023-11-07,3.2,456955,False,False,False,False,False,False,False,False,False,False,True,True
 M001223,Seth Magaziner,House,Democratic,RI,2,RI-2,Representative,True,2023-01-03,4.0,456937,False,False,False,False,False,False,False,False,False,False,True,True
 M000194,Nancy Mace,House,Republican,SC,1,SC-1,Representative,True,2021-01-03,6.0,456843,False,False,False,False,False,False,False,False,False,True,True,True
 W000795,Joe Wilson,House,Republican,SC,2,SC-2,Representative,True,2001-12-19,25.0,400433,True,True,True,True,True,True,True,True,True,True,True,True
@@ -402,7 +402,7 @@ M001213,Blake D. Moore,House,Republican,UT,1,UT-1,Representative,True,2021-01-03
 M001228,Celeste Maloy,House,Republican,UT,2,UT-2,Representative,True,2023-11-21,3.1,456956,False,False,False,False,False,False,False,False,False,False,True,True
 K000403,Mike Kennedy,House,Republican,UT,3,UT-3,Representative,True,2025-01-03,2.0,457025,False,False,False,False,False,False,False,False,False,False,False,True
 O000086,Burgess Owens,House,Republican,UT,4,UT-4,Representative,True,2021-01-03,6.0,456852,False,False,False,False,False,False,False,False,False,True,True,True
-W000804,Robert J. Wittman,House,Republican,VA,1,VA-1,Representative,True,2007-12-13,19.0,412255,False,False,True,True,True,True,True,True,True,True,True,True
+W000804,Robert J. Wittman,House,Republican,VA,1,VA-1,Representative,True,2007-12-13,19.1,412255,False,False,True,True,True,True,True,True,True,True,True,True
 S001230,Suhas Subramanyam,House,Democratic,VA,10,VA-10,Representative,True,2025-01-03,2.0,457028,False,False,False,False,False,False,False,False,False,False,False,True
 W000831,James R. Walkinshaw,House,Democratic,VA,11,VA-11,Representative,True,2025-09-10,1.3,457036,False,False,False,False,False,False,False,False,False,False,False,True
 K000399,Jennifer A. Kiggans,House,Republican,VA,2,VA-2,Representative,True,2023-01-03,4.0,456947,False,False,False,False,False,False,False,False,False,False,True,True
