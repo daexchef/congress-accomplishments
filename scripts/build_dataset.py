@@ -23,13 +23,15 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.bills import load_bills, mark_incorporation  # noqa: E402
+from src.bills import MISSING_FEEDS, load_bills, mark_incorporation  # noqa: E402
 from src.classify import enrich_bills_frame  # noqa: E402
 from src.config import (  # noqa: E402
-    CAREER_CONGRESSES,
-    DEFAULT_CONGRESSES,
     PROCESSED_DIR,
+    career_congresses,
+    default_congresses,
+    new_congress_started,
 )
+from src.config import PERIODS
 from src.members import members_frame  # noqa: E402
 from src.metrics import all_period_metrics, bills_frame, summary_stats  # noqa: E402
 
@@ -121,9 +123,12 @@ def main() -> None:
     if args.congresses:
         congresses = tuple(args.congresses)
     elif args.career:
-        congresses = CAREER_CONGRESSES
+        congresses = career_congresses()
     else:
-        congresses = DEFAULT_CONGRESSES
+        congresses = default_congresses()
+
+    if args.force_congresses and new_congress_started() and 120 in congresses:
+        args.force_congresses = sorted(set(args.force_congresses) | {120})
 
     print(f"Building dataset for Congresses: {', '.join(map(str, congresses))}")
     members = members_frame(force=True)
@@ -140,11 +145,22 @@ def main() -> None:
     if args.no_merge:
         bills = new_bills
     else:
-        bills = merge_bills(_load_existing_bills(), new_bills, congresses)
+        existing = _load_existing_bills()
+        bills = merge_bills(existing, new_bills, congresses)
+        if not existing.empty and MISSING_FEEDS:
+            missing = pd.Series(False, index=existing.index)
+            for congress, bill_type in MISSING_FEEDS:
+                missing |= (existing["congress"] == congress) & (
+                    existing["bill_type"].astype(str).str.upper() == bill_type
+                )
+            if missing.any():
+                bills = pd.concat([bills, existing[missing]], ignore_index=True, sort=False)
     bills = enrich_bills_frame(bills)
     bills = bills.sort_values(["congress", "bill_type", "number"], kind="mergesort").reset_index(drop=True)
 
     metrics = all_period_metrics(members, bills)
+    if not new_congress_started() or not (metrics["period"] == "120").any():
+        metrics = metrics[metrics["period"] != "120"].reset_index(drop=True)
 
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     members_path = PROCESSED_DIR / "members.csv"
@@ -176,7 +192,10 @@ def main() -> None:
     on_disk = sorted(int(c) for c in bills["congress"].dropna().unique())
     delta: dict[str, dict[str, int]] = {}
     for period, stats in period_summaries.items():
-        old = (prev.get("period_summaries") or {}).get(period) or {}
+        previous_summaries = prev.get("period_summaries") or {}
+        if period == "120" and period not in previous_summaries:
+            continue
+        old = previous_summaries.get(period) or {}
         delta[period] = {
             "bills_introduced_total": int(stats["bills_introduced_total"])
             - int(old.get("bills_introduced_total") or 0),
@@ -211,7 +230,7 @@ def main() -> None:
     print(f"Wrote {metrics_path} ({len(metrics):,} rows)")
     print(f"Wrote {meta_path}")
     print()
-    for key in ("118", "119", "career"):
+    for key in PERIODS:
         s = period_summaries.get(key, {})
         if not s:
             continue

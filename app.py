@@ -9,7 +9,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.classify import bill_status_label, congress_gov_url, enrich_bills_frame
-from src.config import PERIODS, PROCESSED_DIR
+from src.config import PERIODS, PROCESSED_DIR, new_congress_started
 from src.metrics import (
     METRIC_DROP_COLS,
     attach_progress_counts,
@@ -237,11 +237,13 @@ def _freshness_caption(meta: dict) -> str:
     congresses = meta.get("congresses") or []
     if congresses:
         line += " · Congresses " + ", ".join(str(c) for c in congresses)
-    delta = (meta.get("delta") or {}).get("119") or {}
+    deltas = meta.get("delta") or {}
+    latest = "120" if new_congress_started() and deltas.get("120") else "119"
+    delta = deltas.get(latest) or {}
     if meta.get("previous_built_at") and delta:
         intro = int(delta.get("bills_introduced_total") or 0)
         laws = int(delta.get("laws_enacted_total") or 0)
-        line += f" · 119th since last build: {intro:+d} introduced, {laws:+d} enacted (incl. related)"
+        line += f" · {latest}th since last build: {intro:+d} introduced, {laws:+d} enacted (incl. related)"
     return line
 
 
@@ -271,9 +273,15 @@ def main() -> None:
     with st.sidebar:
         st.header("View")
         period_labels = {k: v["label"] for k, v in PERIODS.items()}
+        options = [k for k in PERIODS if k != "120"]
+        if new_congress_started():
+            period_labels["119"] = "119th Congress (2025–2027)"
+        if (metrics["period"] == "120").any():
+            options.insert(options.index("career"), "120")
+            period_labels["career"] = "Career totals (108th–120th / 2003–present)"
         period_key = st.radio(
             "Time window",
-            options=list(PERIODS.keys()),
+            options=options,
             format_func=lambda k: period_labels[k],
             index=0,
         )
@@ -365,6 +373,10 @@ def main() -> None:
                 unsafe_allow_html=True,
             )
 
+    if period_key == "120" and (bills.empty or not (bills["congress"] == 120).any()):
+        st.info("GovInfo has not published bill data for the 120th Congress yet.")
+    if period_key == "119" and new_congress_started():
+        st.caption("119th view lists current members who also served in that Congress.")
     if period_key == "118":
         st.caption(
             "118th view lists current members who also served in that Congress. "
@@ -504,7 +516,7 @@ def main() -> None:
         )
 
     with st.expander("How the numbers are calculated", expanded=False):
-        st.markdown(
+        explanation = (
             """
 **Universe.** Current members of Congress from the
 [congress-legislators](https://github.com/unitedstates/congress-legislators) roster,
@@ -544,11 +556,23 @@ oversight, nominations, and appropriations bargaining are invisible here. Most
 bills never become law. Leadership and committee chairs often fold ideas into must-pass
 vehicles, so a low standalone count is not the same as inactivity.
 
-**119th Congress** is incomplete. **Career** totals cover only the Congresses
-present in `data/processed/` (see the snapshot date above). A GitHub Action
-refreshes 118th + 119th daily and rebuilds career totals weekly.
+{transition_note}
             """
         )
+        if new_congress_started():
+            note = (
+                "**120th Congress** is incomplete. **Career** totals cover only the Congresses "
+                "present in `data/processed/` (see the snapshot date above). A GitHub Action "
+                "refreshes 118th + 119th + 120th daily and rebuilds career totals weekly."
+            )
+        else:
+            note = (
+                "**119th Congress** is incomplete. **Career** totals cover only the Congresses "
+                "present in `data/processed/` (see the snapshot date above). A GitHub Action "
+                "refreshes 118th + 119th daily and rebuilds career totals weekly."
+            )
+        st.markdown(explanation.replace("{transition_note}", note))
+
 
     st.markdown(
         '<p class="footnote">Sources: GPO Bill Status bulk XML via govinfo.gov; '

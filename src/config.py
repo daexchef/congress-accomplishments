@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,11 +84,25 @@ CONGRESS_RANGES = {
     117: ("2021-01-03", "2023-01-03"),
     118: ("2023-01-03", "2025-01-03"),
     119: ("2025-01-03", "2027-01-03"),
+    120: ("2027-01-03", "2029-01-03"),
 }
 
 DEFAULT_CONGRESSES = (118, 119)
 # Full GPO-available range so career totals cover 2003–present for long-serving members.
 CAREER_CONGRESSES = tuple(range(108, 120))  # 108 … 119
+
+
+def new_congress_started() -> bool:
+    # Congressional terms begin at noon Eastern on January 3 (17:00 UTC).
+    return datetime.now(timezone.utc) >= datetime(2027, 1, 3, 17, 0, tzinfo=timezone.utc)
+
+
+def default_congresses() -> tuple[int, ...]:
+    return DEFAULT_CONGRESSES + ((120,) if new_congress_started() else ())
+
+
+def career_congresses() -> tuple[int, ...]:
+    return CAREER_CONGRESSES + ((120,) if new_congress_started() else ())
 
 PERIODS = {
     "118": {
@@ -101,6 +116,12 @@ PERIODS = {
         "congresses": (119,),
         "as_of": None,  # today
         "require_service": 119,
+    },
+    "120": {
+        "label": "120th Congress so far (2027–)",
+        "congresses": (120,),
+        "as_of": None,
+        "require_service": 120,
     },
     "career": {
         "label": "Career totals (108th–119th / 2003–present)",

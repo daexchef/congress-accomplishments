@@ -16,6 +16,11 @@ career mode therefore covers **108th–119th (2003–present)** so that long-ser
 members (e.g. Pelosi, Waters) receive complete primary-sponsorship counts for
 the available modern era.
 
+Starting at noon Eastern on January 3, 2027, refreshes also include the
+**120th Congress (2027–2029)** and add it to the view options and career totals.
+The existing 118th and 119th views remain available. GovInfo files for the new
+Congress are skipped until published, preserving any previously saved data.
+
 No API key is required.
 
 ## How to use
