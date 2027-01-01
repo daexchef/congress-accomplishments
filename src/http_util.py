@@ -16,7 +16,7 @@ def session() -> requests.Session:
     return s
 
 
-def download_file(url: str, dest: Path, *, force: bool = False) -> Path:
+def download_file(url: str, dest: Path, *, force: bool = False, allow_missing: bool = False) -> Path | None:
     """Stream a file to disk. Skip if dest already exists unless force=True."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists() and dest.stat().st_size > 0 and not force:
@@ -28,6 +28,8 @@ def download_file(url: str, dest: Path, *, force: bool = False) -> Path:
     for attempt in range(1, MAX_RETRIES + 1):
         try:
             with s.get(url, stream=True, timeout=REQUEST_TIMEOUT) as resp:
+                if allow_missing and resp.status_code == 404:
+                    return None
                 resp.raise_for_status()
                 with tmp.open("wb") as fh:
                     for chunk in resp.iter_content(chunk_size=1024 * 256):

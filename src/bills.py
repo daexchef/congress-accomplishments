@@ -24,6 +24,9 @@ from .http_util import download_file
 
 
 
+# New-Congress feeds that GovInfo has not published yet.
+MISSING_FEEDS: set[tuple[int, str]] = set()
+
 _BILL_MENTION = re.compile(
     r"\b(H\.?R\.?|S\.|H\.?J\.?\s*RES\.?|S\.?J\.?\s*RES\.?)\s*(\d+)\b",
     re.IGNORECASE,
@@ -45,7 +48,17 @@ def download_congress(congress: int, *, force: bool = False) -> list[Path]:
         url = zip_url(congress, bill_type)
         print(f"Downloading {congress} {bill_type.upper()} from {url} …")
         t0 = time.time()
-        download_file(url, dest, force=force)
+        if congress >= 120:
+            downloaded = download_file(url, dest, force=force, allow_missing=True)
+            if downloaded is None:
+                print("  not published yet")
+                if dest.exists() and dest.stat().st_size > 0:
+                    paths.append(dest)
+                else:
+                    MISSING_FEEDS.add((congress, bill_type.upper()))
+                continue
+        else:
+            download_file(url, dest, force=force)
         size_mb = dest.stat().st_size / 1e6
         print(f"  cached {dest.name} ({size_mb:.1f} MB) in {time.time() - t0:.1f}s")
         paths.append(dest)
@@ -328,12 +341,15 @@ def load_bills(
     force_congresses: Iterable[int] | None = None,
 ) -> list[dict[str, Any]]:
     force_set = {int(c) for c in (force_congresses or [])}
+    MISSING_FEEDS.clear()
     bills: list[dict[str, Any]] = []
     for congress in congresses:
         refresh = force or int(congress) in force_set
-        download_congress(int(congress), force=refresh)
+        downloaded_paths = download_congress(int(congress), force=refresh)
         for bill_type in LAWMAKING_TYPES:
             path = zip_path(int(congress), bill_type)
+            if path not in downloaded_paths:
+                continue
             print(f"Parsing {path.name} …")
             parsed = parse_zip(path)
             print(f"  {len(parsed):,} lawmaking measures with a primary sponsor")
